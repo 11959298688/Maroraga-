@@ -1,2 +1,2 @@
-# Maroraga-
-Então não cria Maia que se adapta e vai evoluir com o tempo e vai aprendendo para mexer no seu celular no sistema Android
+# Maroraga
+tô querendo criar uma ia que se adapta e evolua com o tempo
