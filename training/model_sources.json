@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-19",
+  "status": "catalog_only",
+  "policy": {
+    "default_download": false,
+    "default_training": false,
+    "default_cloud_deployment": false,
+    "require_license_revision_and_hash_before_use": true,
+    "require_user_approval_for_large_downloads_weight_training_or_paid_compute": true,
+    "exclude_rh": true,
+    "external_transmission_requires_consent": true
+  },
+  "models": [
+    {
+      "id": "Qwen/Qwen3-4B",
+      "role": "baseline_conversation",
+      "source": "https://huggingface.co/Qwen/Qwen3-4B",
+      "upstream": "https://github.com/QwenLM/Qwen3",
+      "declared_license": "Apache-2.0",
+      "status": "candidate",
+      "runtime": "llama.cpp (compatible GGUF to be verified)"
+    },
+    {
+      "id": "openai/gpt-oss-20b",
+      "role": "reasoning_comparison",
+      "source": "https://github.com/openai/gpt-oss",
+      "declared_license": "Apache-2.0",
+      "status": "candidate",
+      "runtime": "compatible llama.cpp or vLLM; Harmony format required",
+      "memory_note": "OpenAI guide recommends >=16 GB VRAM or unified memory; allow overhead and benchmark"
+    },
+    {
+      "id": "BAAI/bge-m3",
+      "role": "multilingual_retrieval",
+      "source": "https://huggingface.co/BAAI/bge-m3",
+      "declared_license": "MIT",
+      "status": "candidate",
+      "runtime": "sentence-transformers or verified ONNX runtime"
+    }
+  ],
+  "datasets": [
+    {
+      "id": "OpenAssistant/oasst1",
+      "source": "https://huggingface.co/datasets/OpenAssistant/oasst1",
+      "declared_license": "Apache-2.0",
+      "purpose": "candidate PT-BR dialogue and preferences",
+      "language_note": "dataset card reports 2969 PT-BR messages, not complete independent conversations",
+      "status": "unimported"
+    },
+    {
+      "id": "CohereLabs/aya_dataset",
+      "source": "https://huggingface.co/datasets/CohereLabs/aya_dataset",
+      "declared_license": "Apache-2.0",
+      "purpose": "candidate Portuguese instruction examples and reserved evaluation",
+      "language_note": "por; verify Brazilian Portuguese and factual accuracy",
+      "status": "unimported"
+    }
+  ],
+  "libraries": [
+    {
+      "name": "Transformers",
+      "url": "https://github.com/huggingface/transformers",
+      "role": "pretrained model loading and training"
+    },
+    {
+      "name": "Datasets",
+      "url": "https://github.com/huggingface/datasets",
+      "role": "dataset preparation"
+    },
+    {
+      "name": "PEFT",
+      "url": "https://github.com/huggingface/peft",
+      "role": "LoRA adapters after authorization"
+    },
+    {
+      "name": "TRL",
+      "url": "https://github.com/huggingface/trl",
+      "role": "instruction and preference tuning after authorization"
+    },
+    {
+      "name": "Sentence Transformers",
+      "url": "https://github.com/huggingface/sentence-transformers",
+      "role": "retrieval embeddings"
+    },
+    {
+      "name": "smolagents",
+      "url": "https://github.com/huggingface/smolagents",
+      "role": "study constrained tools; no automatic code execution"
+    },
+    {
+      "name": "vLLM",
+      "url": "https://github.com/vllm-project/vllm",
+      "role": "GPU serving behind auth gateway"
+    }
+  ]
+}
