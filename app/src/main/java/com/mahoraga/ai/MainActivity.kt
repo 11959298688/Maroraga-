@@ -68,7 +68,7 @@ class MainActivity: ComponentActivity() {
        HorizontalDivider(color=MaterialTheme.colorScheme.outlineVariant)
       }
       Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(pageScroll).padding(horizontal=14.dp,vertical=12.dp),verticalArrangement=Arrangement.spacedBy(10.dp)){
-       if(page=="Início"){HomeScreen(state,externalNavigation=true,onOpen={navigate(it)})}else{
+       if(page=="Início"){HomeScreen(state, externalNavigation=true, onOpen={navigate(it)})}else{
     if(page=="FIELD") { FieldScreen(onExit={page="Início"}) }
 
     if(page in listOf("Trabalho","Estudos","Estúdio Criativo")) { GlassPanel(Modifier.fillMaxWidth()){Text("Em desenvolvimento",color=MaterialTheme.colorScheme.primary,style=MaterialTheme.typography.titleMedium);Text("Este módulo ainda não executa ações externas.");Spacer(Modifier.height(8.dp));OutlinedButton({navigate("Chat")}){Text("Abrir chat")}} }
