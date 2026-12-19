@@ -1,6 +1,7 @@
 package com.mahoraga.ai.ui
 
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -76,19 +77,39 @@ internal fun displayPage(name:String) = when(name) {
   Column(Modifier.fillMaxSize()) {
    Box(Modifier.weight(1f).fillMaxWidth()){content()}
    if(page !in listOf("Chat","Discreto","FIELD")) {
-    var more by remember { mutableStateOf(false) }
-    NavigationBar(containerColor=MaterialTheme.colorScheme.surface,tonalElevation=0.dp) {
+     NavigationBar(containerColor=MaterialTheme.colorScheme.surface,tonalElevation=0.dp) {
      primaryDestinations.forEach { name ->
       NavigationBarItem(selected=page==name,onClick={onOpen(name)},
        icon={NavGlyph(name,if(page==name) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant)},
        label={Text(name)},alwaysShowLabel=true)
      }
-     NavigationBarItem(selected=page in extraDestinations,onClick={more=true},
-      icon={Box { NavGlyph("Mais",if(page in extraDestinations) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant)
-       DropdownMenu(expanded=more,onDismissRequest={more=false}) {
-        extraDestinations.forEach { name -> DropdownMenuItem(text={Text(displayPage(name))},onClick={more=false;onOpen(name)}) }
-       }
-      }},label={Text("Mais")})
+     NavigationBarItem(selected=page=="Ferramentas"||page in extraDestinations,onClick={onOpen("Ferramentas")},
+      icon={NavGlyph("Mais",if(page=="Ferramentas"||page in extraDestinations) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant)},label={Text("Mais")})
+    }
+   }
+  }
+ }
+}
+
+@Composable fun ToolsScreen(onOpen:(String)->Unit){
+ val groups=listOf(
+  "Dia a dia" to listOf("Rotina" to "Atividades e horários","Trabalho" to "Organização profissional (em preparação)","Estudos" to "Cursos e aprendizagem (em preparação)"),
+  "Projetos e conhecimento" to listOf("Pesquisa" to "Consulta e fontes","Estúdio Criativo" to "Imagens e projetos (em preparação)","Evolução" to "Histórico de procedimentos"),
+  "Assistente e dispositivo" to listOf("NEXUS" to "Configurar inteligência","FIELD" to "Sensores e localização","Discreto" to "Tela discreta","GUARDIAN" to "Diagnóstico e segurança"),
+  "Configuração" to listOf("Configurações" to "Preferências e permissões","Lab" to "Testes técnicos")
+ )
+ groups.forEach{(label,items)->
+  Text(label,style=MaterialTheme.typography.titleMedium,color=MaterialTheme.colorScheme.primary)
+  Surface(shape=MaterialTheme.shapes.medium,color=MaterialTheme.colorScheme.surface){
+   Column{
+    items.forEachIndexed{index,(name,description)->
+     if(index>0)HorizontalDivider(color=MaterialTheme.colorScheme.outlineVariant)
+     androidx.compose.material3.ListItem(
+      headlineContent={Text(displayPage(name))},
+      supportingContent={Text(description)},
+      trailingContent={Text("›",color=MaterialTheme.colorScheme.primary)},
+      modifier=Modifier.fillMaxWidth().clickable{onOpen(name)}
+     )
     }
    }
   }
