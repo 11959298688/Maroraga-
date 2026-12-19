@@ -31,7 +31,7 @@ import com.mahoraga.ai.nexus.*
 import kotlinx.coroutines.*
 private val chatGold=Color(0xFFD4AF37)
 private val chatCyan=Color(0xFF00E5FF)
-@Composable fun ChatScreen(onBack:()->Unit,vm:ChatViewModel=viewModel(),onNexus:()->Unit={}){
+@Composable fun ChatScreen(onBack:()->Unit,vm:ChatViewModel=viewModel(),onNexus:()->Unit={},onRoutine:()->Unit={},onTools:()->Unit={},backLabel:String="‹ Início"){
  val ctx=LocalContext.current;val lifecycle=LocalLifecycleOwner.current.lifecycle
  val messages by vm.messages.collectAsStateWithLifecycle();val listening by VoiceService.listening.collectAsStateWithLifecycle();val result by VoiceService.chatResult.collectAsStateWithLifecycle();val status by VoiceService.status.collectAsStateWithLifecycle()
  var draft by remember{mutableStateOf("")};var error by remember{mutableStateOf("")};var requested by remember{mutableStateOf(false)}
@@ -92,7 +92,7 @@ private val chatCyan=Color(0xFF00E5FF)
  }
  Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).systemBarsPadding().imePadding().padding(horizontal=12.dp,vertical=6.dp),verticalArrangement=Arrangement.spacedBy(6.dp)){
   Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically){
-   TextButton(onClick={stop();onBack()}){Text("‹ Início")}
+   TextButton(onClick={stop();onBack()}){Text(backLabel)}
    MahoragaWheel(if(listening)WheelState.LISTEN else if(job!=null)WheelState.THINK else WheelState.IDLE,Modifier.size(44.dp),animated=listening||job!=null)
    Column(Modifier.weight(1f).padding(start=8.dp)){
     Text("Mahoraga",style=MaterialTheme.typography.titleLarge,color=chatGold)
@@ -102,6 +102,8 @@ private val chatCyan=Color(0xFF00E5FF)
     TextButton(onClick={menu=true}){Text("⋮",style=MaterialTheme.typography.headlineSmall)}
     DropdownMenu(expanded=menu,onDismissRequest={menu=false}){
      DropdownMenuItem(text={Text("Configurar inteligência")},onClick={menu=false;stop();onNexus()},enabled=job==null)
+     DropdownMenuItem(text={Text("Abrir rotina")},onClick={menu=false;stop();onRoutine()},enabled=job==null)
+     DropdownMenuItem(text={Text("Ferramentas")},onClick={menu=false;stop();onTools()},enabled=job==null)
      DropdownMenuItem(text={Text("Contexto opcional")},onClick={menu=false;contextEditor=true},enabled=job==null)
      DropdownMenuItem(text={Text("Pesquisar no navegador")},onClick={menu=false;browserQuery=draft},enabled=job==null&&draft.isNotBlank())
      DropdownMenuItem(text={Text("Parar leitura")},onClick={menu=false;speech.stop();speechStatus="Leitura interrompida"})
@@ -122,6 +124,19 @@ private val chatCyan=Color(0xFF00E5FF)
   HorizontalDivider(color=MaterialTheme.colorScheme.outlineVariant)
   LazyColumn(Modifier.weight(1f).fillMaxWidth(),state=list,verticalArrangement=Arrangement.spacedBy(10.dp),contentPadding=PaddingValues(vertical=4.dp)){
    items(messages){message->ChatBubble(message,onContext={if(job==null)selectedContext=message.text},onSpeak={stop();speechStatus=speech.read(message.text)})}
+   if(messages.size<=1&&job==null) item {
+    Column(Modifier.fillMaxWidth().padding(top=8.dp),verticalArrangement=Arrangement.spacedBy(5.dp)){
+     if(sendMode=="Regras locais"){
+      Text("Modo offline: respostas limitadas a regras.",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
+      OutlinedButton(onClick={stop();onNexus()},modifier=Modifier.fillMaxWidth()){Text("Configurar IA")}
+     }
+     Text("Atalhos",style=MaterialTheme.typography.labelMedium,color=MaterialTheme.colorScheme.onSurfaceVariant)
+     Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(8.dp)){
+      OutlinedButton(onClick={stop();onRoutine()},modifier=Modifier.weight(1f)){Text("Rotina")}
+      OutlinedButton(onClick={stop();onTools()},modifier=Modifier.weight(1f)){Text("Ferramentas")}
+     }
+    }
+   }
   }
   if(job!=null) LinearProgressIndicator(Modifier.fillMaxWidth())
   if(requested||listening) Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically){
@@ -133,7 +148,7 @@ private val chatCyan=Color(0xFF00E5FF)
   if(error.isNotBlank())Text(error,color=MaterialTheme.colorScheme.error,style=MaterialTheme.typography.bodySmall)
   Surface(color=MaterialTheme.colorScheme.surface,shape=RoundedCornerShape(20.dp)){
    Row(Modifier.fillMaxWidth().padding(6.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(4.dp)){
-    TextButton(onClick={if(listening||requested)stop() else if(ctx.checkSelfPermission(Manifest.permission.RECORD_AUDIO)==PackageManager.PERMISSION_GRANTED)start() else permission.launch(Manifest.permission.RECORD_AUDIO)},enabled=job==null){Text(if(listening||requested)"Parar" else "Mic")}
+    TextButton(onClick={if(listening||requested)stop() else if(ctx.checkSelfPermission(Manifest.permission.RECORD_AUDIO)==PackageManager.PERMISSION_GRANTED)start() else permission.launch(Manifest.permission.RECORD_AUDIO)},enabled=job==null){Text(if(listening||requested)"Parar" else "Voz")}
     OutlinedTextField(draft,{draft=it.take(4000);review=false;cost=false},Modifier.weight(1f).focusRequester(focus),enabled=job==null,placeholder={Text("Mensagem")},maxLines=4)
     FilledIconButton(onClick={send()},enabled=draft.isNotBlank()&&job==null){Text("➤",modifier=Modifier.semantics{contentDescription="Enviar mensagem"})}
    }
@@ -186,17 +201,17 @@ private val chatCyan=Color(0xFF00E5FF)
  Row(Modifier.fillMaxWidth(),horizontalArrangement=if(message.user)Arrangement.End else Arrangement.Start){
   Surface(modifier=Modifier.widthIn(max=480.dp).fillMaxWidth(.9f),shape=RoundedCornerShape(18.dp),color=if(message.user)MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surface){
    Column(Modifier.padding(horizontal=14.dp,vertical=10.dp)){
-    Text(if(message.user)"Você" else "Mahoraga",style=MaterialTheme.typography.labelSmall,color=MaterialTheme.colorScheme.primary)
-    Text(message.text,style=MaterialTheme.typography.bodyLarge)
-    Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.End){
+    Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically){
+     Text(if(message.user)"Você" else "Mahoraga",style=MaterialTheme.typography.labelSmall,color=MaterialTheme.colorScheme.primary,modifier=Modifier.weight(1f))
      Box{
-      TextButton(onClick={actions=true}){Text("Opções")}
+      IconButton(onClick={actions=true}){Text("⋮",modifier=Modifier.semantics{contentDescription="Opções da mensagem"})}
       DropdownMenu(actions,{actions=false}){
        if(!message.user)DropdownMenuItem(text={Text("Ouvir resposta")},onClick={actions=false;onSpeak()})
        DropdownMenuItem(text={Text("Revisar para contexto")},onClick={actions=false;onContext()})
       }
      }
     }
+    Text(message.text,style=MaterialTheme.typography.bodyLarge)
     message.sources.filter{ChatPolicy.sourceAllowed(it.url)}.forEach{source->TextButton(onClick={runCatching{uri.openUri(source.url)}.onFailure{linkError=true}}){Text(source.label,color=chatCyan)}}
     if(linkError)Text("Não foi possível abrir a fonte.")
    }
