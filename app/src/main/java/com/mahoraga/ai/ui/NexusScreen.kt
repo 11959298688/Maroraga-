@@ -18,6 +18,7 @@ import kotlinx.coroutines.withContext
  var localBusy by remember{mutableStateOf(false)}
  var localStatus by remember{mutableStateOf("")}
  var localExpanded by remember{mutableStateOf(false)}
+ var testExpanded by remember{mutableStateOf(false)}
  GlassPanel(Modifier.fillMaxWidth()){
   Text("Central de inteligência",style=MaterialTheme.typography.titleLarge,color=MaterialTheme.colorScheme.primary)
   Text("Configure um provedor. A interface não confirma conexão até receber uma resposta real.")
@@ -31,16 +32,20 @@ import kotlinx.coroutines.withContext
  OutlinedTextField(key,{key=it},label={Text("Chave API")},modifier=Modifier.fillMaxWidth(),visualTransformation=PasswordVisualTransformation(),enabled=!busy)
  Button(onClick={val n=provider;val k=key;key="";scope.launch{result=withContext(Dispatchers.IO){runCatching{vault.save(n,k);"Chave salva"}.getOrDefault("Falha ao salvar chave")}}},enabled=!busy&&key.isNotBlank()){Text("Salvar chave")}
  TextButton(onClick={val n=provider;scope.launch{result=withContext(Dispatchers.IO){runCatching{vault.remove(n);"Chave removida"}.getOrDefault("Falha ao remover")}}},enabled=!busy){Text("Remover chave")}
- HorizontalDivider(Modifier.padding(vertical=8.dp))
+ }
+ GlassPanel(Modifier.fillMaxWidth()){
+ TextButton(onClick={testExpanded=!testExpanded},enabled=!busy,modifier=Modifier.fillMaxWidth()){Text(if(testExpanded)"Ocultar consulta de teste" else "Consulta de teste (avançado)")}
+ if(testExpanded){
  Text("Consulta de teste",style=MaterialTheme.typography.titleMedium,color=MaterialTheme.colorScheme.primary)
  Text("Use somente texto público e autorize o envio e eventual custo.",style=MaterialTheme.typography.bodySmall)
- Tipo.entries.forEach{t->TextButton(onClick={tipo=t;remote=false;paid=false},enabled=!busy){Text(if(t==tipo) "• ${t.name}" else t.name)}}
+ Tipo.entries.chunked(2).forEach{pair->Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(6.dp)){pair.forEach{t->FilterChip(selected=t==tipo,onClick={tipo=t;remote=false;paid=false},enabled=!busy,label={Text(t.name)},modifier=Modifier.weight(1f))};if(pair.size==1)Spacer(Modifier.weight(1f))}}
  OutlinedTextField(prompt,{prompt=it;remote=false;paid=false},label={Text("Pedido (não inclua dados privados)")},modifier=Modifier.fillMaxWidth(),enabled=!busy)
  Row(verticalAlignment=Alignment.CenterVertically){Checkbox(economy,{economy=it;remote=false;paid=false},enabled=!busy);Text("Modo econômico (bloqueia custo desconhecido)")}
  Row(verticalAlignment=Alignment.CenterVertically){Checkbox(remote,{remote=it},enabled=!busy);Text("Confirmo que este texto é público, sem dados pessoais ou RH, e autorizo envio")}
  Row(verticalAlignment=Alignment.CenterVertically){Checkbox(paid,{paid=it},enabled=!busy);Text("Aceito possível cobrança da API")}
  Button(enabled=!busy&&prompt.isNotBlank()&&model.isNotBlank()&&remote&&paid,onClick={val n=provider;val m=model;val draft=Pedido(prompt,tipo,remote,paid,origem=if(remote) Origem.PUBLICA_REVISADA else Origem.DESCONHECIDA);val p=draft.copy(reviewPermit=ReviewPermit.issue(draft,n,m,android.os.SystemClock::elapsedRealtime));val e=economy;remote=false;paid=false;busy=true;scope.launch{try{result=withContext(Dispatchers.IO){val list=if(m.isBlank()) emptyList() else listOf(when(n){"Claude"->ClaudeProvider(m,vault);"Gemini"->GeminiProvider(m,vault);"DeepSeek"->DeepSeekProvider(m,vault);"Grok"->GrokProvider(m,vault);else->ChatGPTProvider(m,vault)});val a=NexusRouter(list).route(p,e,n);"${a.provedor} — ${if(a.simulada) "fallback sem IA" else "resposta API"}\n${a.texto}"}}catch(ex:kotlinx.coroutines.CancellationException){throw ex}catch(ex:Exception){result="Configuração inválida ou indisponível"}finally{busy=false}}}){Text("Consultar")}
  if(busy) LinearProgressIndicator(Modifier.fillMaxWidth())
+ }
  if(result.isNotBlank()) Text(result)
  }
  GlassPanel(Modifier.fillMaxWidth()){
