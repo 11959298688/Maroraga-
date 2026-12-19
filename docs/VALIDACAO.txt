@@ -1,0 +1,34 @@
+['python', 'simulator.py'] exit=0
+test_scenarios (__main__.Training.test_scenarios) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK
+
+['python', 'test_android.py'] exit=0
+..........
+----------------------------------------------------------------------
+Ran 10 tests in 0.001s
+
+OK
+
+['python', 'test_lab.py'] exit=0
+test_approval (__main__.LabTests.test_approval) ... ok
+test_auth (__main__.LabTests.test_auth) ... ok
+test_date (__main__.LabTests.test_date) ... ok
+test_duplicate (__main__.LabTests.test_duplicate) ... ok
+test_failure (__main__.LabTests.test_failure) ... ok
+test_fields (__main__.LabTests.test_fields) ... ok
+test_group (__main__.LabTests.test_group) ... ok
+test_midnight (__main__.LabTests.test_midnight) ... ok
+test_year (__main__.LabTests.test_year) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.000s
+
+OK
+
+XML válido: app/src/main/AndroidManifest.xml
+XML válido: app/src/main/res/xml/accessibility.xml
+XML válido: app/src/main/res/values/strings.xml

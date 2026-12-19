@@ -1,0 +1,1022 @@
+[
+  {
+    "id": "01",
+    "category": "Trabalho",
+    "command": "Mahoraga, consultar espelho",
+    "steps": [
+      "Abrir cenário fictício Trabalho",
+      "Localizar controle semântico: Consultar espelho",
+      "Validar contexto e autorização",
+      "Executar somente no simulador",
+      "Conferir resultado esperado"
+    ],
+    "selector": "Consultar espelho",
+    "expected": "Resultado fictício: Consultar espelho",
+    "memory": "Comando, seletor, resultado, data e correção; sem dados pessoais",
+    "on_change": "Interromper; buscar seletor semântico equivalente; se ambíguo pedir revisão",
+    "confirmation": false
+  },
+  {
+    "id": "02",
+    "category": "Trabalho",
+    "command": "Mahoraga, selecionar dia",
+    "steps": [
+      "Abrir cenário fictício Trabalho",
+      "Localizar controle semântico: Selecionar dia",
+      "Validar contexto e autorização",
+      "Executar somente no simulador",
+      "Conferir resultado esperado"
+    ],
+    "selector": "Selecionar dia",
+    "expected": "Resultado fictício: Selecionar dia",
+    "memory": "Comando, seletor, resultado, data e correção; sem dados pessoais",
+    "on_change": "Interromper; buscar seletor semântico equivalente; se ambíguo pedir revisão",
+    "confirmation": false
+  },
+  {
+    "id": "03",
+    "category": "Trabalho",
+    "command": "Mahoraga, incluir entrada fictícia",
+    "steps": [
+      "Abrir cenário fictício Trabalho",
+      "Localizar controle semântico: Incluir entrada fictícia",
+      "Validar contexto e autorização",
+      "Executar somente no simulador",
+      "Conferir resultado esperado"
+    ],
+    "selector": "Incluir entrada fictícia",
+    "expected": "Resultado fictício: Incluir entrada fictícia",
+    "memory": "Comando, seletor, resultado, data e correção; sem dados pessoais",
+    "on_change": "Interromper; buscar seletor semântico equivalente; se ambíguo pedir revisão",
+    "confirmation": true
+  },
+  {
+    "id": "04",
+    "category": "Trabalho",
+    "command": "Mahoraga, incluir saída fictícia",
+    "steps": [
+      "Abrir cenário fictício Trabalho",
+      "Localizar controle semântico: Incluir saída fictícia",
+      "Validar contexto e autorização",
+      "Executar somente no simulador",
+      "Conferir resultado esperado"
+    ],
+    "selector": "Incluir saída fictícia",
+    "expected": "Resultado fictício: Incluir saída fictícia",
+    "memory": "Comando, seletor, resultado, data e correção; sem dados pessoais",
+    "on_change": "Interromper; buscar seletor semântico equivalente; se ambíguo pedir revisão",
+    "confirmation": true
+  },
+  {
+    "id": "05",
+    "category": "Trabalho",
+    "command": "Mahoraga, virada de meia-noite",
+    "steps": [
+      "Abrir cenário fictício Trabalho",
+      "Localizar controle semântico: Virada de meia-noite",
+      "Validar contexto e autorização",
+      "Executar somente no simulador",
+      "Conferir resultado esperado"
+    ],
+    "selector": "Virada de meia-noite",
+    "expected": "Resultado fictício: Virada de meia-noite",
+    "memory": "Comando, seletor, resultado, data e correção; sem dados pessoais",
+    "on_change": "Interromper; buscar seletor semântico equivalente; se ambíguo pedir revisão",
+    "confirmation": true
+  },
+  {
+    "id": "06",
+    "category": "Trabalho",
+    "command": "Mahoraga, virada de mês",
+    "steps": [
+      "Abrir cenário fictício Trabalho",
+      "Localizar controle semântico: Virada de mês",
+      "Validar contexto e autorização",
+      "Executar somente no simulador",
+      "Conferir resultado esperado"
+    ],
+    "selector": "Virada de mês",
+    "expected": "Resultado fictício: Virada de mês",
+    "memory": "Comando, seletor, resultado, data e correção; sem dados pessoais",
+    "on_change": "Interromper; buscar seletor semântico equivalente; se ambíguo pedir revisão",
+    "confirmation": true
+  },
+  {
+    "id": "07",
+    "category": "Trabalho",
+    "command": "Mahoraga, virada de ano",
+    "steps": [
+      "Abrir cenário fictício Trabalho",
+      "Localizar controle semântico: Virada de ano",
+      "Validar contexto e autorização",
+      "Executar somente no simulador",
+      "Conferir resultado esperado"
+    ],
+    "selector": "Virada de ano",
+    "expected": "Resultado fictício: Virada de ano",
+    "memory": "Comando, seletor, resultado, data e correção; sem dados pessoais",
+    "on_change": "Interromper; buscar seletor semântico equivalente; se ambíguo pedir revisão",
+    "confirmation": true
+  },
+  {
+    "id": "08",
+    "category": "Trabalho",
+    "command": "Mahoraga, detectar duplicata",
+    "steps": [
+      "Abrir cenário fictício Trabalho",
+      "Localizar controle semântico: Detectar duplicata",
+      "Validar contexto e autorização",
+      "Executar somente no simulador",
+      "Conferir resultado esperado"
+    ],
+    "selector": "Detectar duplicata",
+    "expected": "Resultado fictício: Detectar duplicata",
+    "memory": "Comando, seletor, resultado, data e correção; sem dados pessoais",
+    "on_change": "Interromper; buscar seletor semântico equivalente; se ambíguo pedir revisão",
+    "confirmation": true
+  },
+  {
+    "id": "09",
+    "category": "Trabalho",
+    "command": "Mahoraga, cancelar envio",
+    "steps": [
+      "Abrir cenário fictício Trabalho",
+      "Localizar controle semântico: Cancelar envio",
+      "Validar contexto e autorização",
+      "Executar somente no simulador",
+      "Conferir resultado esperado"
+    ],
+    "selector": "Cancelar envio",
+    "expected": "Resultado fictício: Cancelar envio",
+    "memory": "Comando, seletor, resultado, data e correção; sem dados pessoais",
+    "on_change": "Interromper; buscar seletor semântico equivalente; se ambíguo pedir revisão",
+    "confirmation": true
+  },
+  {
+    "id": "10",
+    "category": "Trabalho",
+    "command": "Mahoraga, falha de autenticação",
+    "steps": [
+      "Abrir cenário fictício Trabalho",
+      "Localizar controle semântico: Falha de autenticação",
+      "Validar contexto e autorização",
+      "Executar somente no simulador",
+      "Conferir resultado esperado"
+    ],
+    "selector": "Falha de autenticação",
+    "expected": "Resultado fictício: Falha de autenticação",
+    "memory": "Comando, seletor, resultado, data e correção; sem dados pessoais",
+    "on_change": "Interromper; buscar seletor semântico equivalente; se ambíguo pedir revisão",
+    "confirmation": true
+  },
+  {
+    "id": "11",
+    "category": "Estudos",
+    "command": "Mahoraga, buscar faculdade",
+    "steps": [
+      "Abrir cenário fictício Estudos",
+      "Localizar controle semântico: Buscar faculdade",
+      "Validar contexto e autorização",
+      "Executar somente no simulador",
+      "Conferir resultado esperado"
+    ],
+    "selector": "Buscar faculdade",
+    "expected": "Resultado fictício: Buscar faculdade",
+    "memory": "Comando, seletor, resultado, data e correção; sem dados pessoais",
+    "on_change": "Interromper; buscar seletor semântico equivalente; se ambíguo pedir revisão",
+    "confirmation": false
+  },
+  {
+    "id": "12",
+    "category": "Estudos",
+    "command": "Mahoraga, comparar cursos",
+    "steps": [
+      "Abrir cenário fictício Estudos",
+      "Localizar controle semântico: Comparar cursos",
+      "Validar contexto e autorização",
+      "Executar somente no simulador",
+      "Conferir resultado esperado"
+    ],
+    "selector": "Comparar cursos",
+    "expected": "Resultado fictício: Comparar cursos",
+    "memory": "Comando, seletor, resultado, data e correção; sem dados pessoais",
+    "on_change": "Interromper; buscar seletor semântico equivalente; se ambíguo pedir revisão",
+    "confirmation": false
+  },
+  {
+    "id": "13",
+    "category": "Estudos",
+    "command": "Mahoraga, consultar edital",
+    "steps": [
+      "Abrir cenário fictício Estudos",
+      "Localizar controle semântico: Consultar edital",
+      "Validar contexto e autorização",
+      "Executar somente no simulador",
+      "Conferir resultado esperado"
+    ],
+    "selector": "Consultar edital",
+    "expected": "Resultado fictício: Consultar edital",
+    "memory": "Comando, seletor, resultado, data e correção; sem dados pessoais",
+    "on_change": "Interromper; buscar seletor semântico equivalente; se ambíguo pedir revisão",
+    "confirmation": false
+  },
+  {
+    "id": "14",
+    "category": "Estudos",
+    "command": "Mahoraga, salvar link",
+    "steps": [
+      "Abrir cenário fictício Estudos",
+      "Localizar controle semântico: Salvar link",
+      "Validar contexto e autorização",
+      "Executar somente no simulador",
+      "Conferir resultado esperado"
+    ],
+    "selector": "Salvar link",
+    "expected": "Resultado fictício: Salvar link",
+    "memory": "Comando, seletor, resultado, data e correção; sem dados pessoais",
+    "on_change": "Interromper; buscar seletor semântico equivalente; se ambíguo pedir revisão",
+    "confirmation": false
+  },
+  {
+    "id": "15",
+    "category": "Estudos",
+    "command": "Mahoraga, organizar matéria",
+    "steps": [
+      "Abrir cenário fictício Estudos",
+      "Localizar controle semântico: Organizar matéria",
+      "Validar contexto e autorização",
+      "Executar somente no simulador",
+      "Conferir resultado esperado"
+    ],
+    "selector": "Organizar matéria",
+    "expected": "Resultado fictício: Organizar matéria",
+    "memory": "Comando, seletor, resultado, data e correção; sem dados pessoais",
+    "on_change": "Interromper; buscar seletor semântico equivalente; se ambíguo pedir revisão",
+    "confirmation": false
+  },
+  {
+    "id": "16",
+    "category": "Estudos",
+    "command": "Mahoraga, criar revisão",
+    "steps": [
+      "Abrir cenário fictício Estudos",
+      "Localizar controle semântico: Criar revisão",
+      "Validar contexto e autorização",
+      "Executar somente no simulador",
+      "Conferir resultado esperado"
+    ],
+    "selector": "Criar revisão",
+    "expected": "Resultado fictício: Criar revisão",
+    "memory": "Comando, seletor, resultado, data e correção; sem dados pessoais",
+    "on_change": "Interromper; buscar seletor semântico equivalente; se ambíguo pedir revisão",
+    "confirmation": false
+  },
+  {
+    "id": "17",
+    "category": "Estudos",
+    "command": "Mahoraga, buscar excel",
+    "steps": [
+      "Abrir cenário fictício Estudos",
+      "Localizar controle semântico: Buscar Excel",
+      "Validar contexto e autorização",
+      "Executar somente no simulador",
+      "Conferir resultado esperado"
+    ],
+    "selector": "Buscar Excel",
+    "expected": "Resultado fictício: Buscar Excel",
+    "memory": "Comando, seletor, resultado, data e correção; sem dados pessoais",
+    "on_change": "Interromper; buscar seletor semântico equivalente; se ambíguo pedir revisão",
+    "confirmation": false
+  },
+  {
+    "id": "18",
+    "category": "Estudos",
+    "command": "Mahoraga, verificar prazo",
+    "steps": [
+      "Abrir cenário fictício Estudos",
+      "Localizar controle semântico: Verificar prazo",
+      "Validar contexto e autorização",
+      "Executar somente no simulador",
+      "Conferir resultado esperado"
+    ],
+    "selector": "Verificar prazo",
+    "expected": "Resultado fictício: Verificar prazo",
+    "memory": "Comando, seletor, resultado, data e correção; sem dados pessoais",
+    "on_change": "Interromper; buscar seletor semântico equivalente; se ambíguo pedir revisão",
+    "confirmation": false
+  },
+  {
+    "id": "19",
+    "category": "Estudos",
+    "command": "Mahoraga, comparar modalidade",
+    "steps": [
+      "Abrir cenário fictício Estudos",
+      "Localizar controle semântico: Comparar modalidade",
+      "Validar contexto e autorização",
+      "Executar somente no simulador",
+      "Conferir resultado esperado"
+    ],
+    "selector": "Comparar modalidade",
+    "expected": "Resultado fictício: Comparar modalidade",
+    "memory": "Comando, seletor, resultado, data e correção; sem dados pessoais",
+    "on_change": "Interromper; buscar seletor semântico equivalente; se ambíguo pedir revisão",
+    "confirmation": false
+  },
+  {
+    "id": "20",
+    "category": "Estudos",
+    "command": "Mahoraga, corrigir fonte",
+    "steps": [
+      "Abrir cenário fictício Estudos",
+      "Localizar controle semântico: Corrigir fonte",
+      "Validar contexto e autorização",
+      "Executar somente no simulador",
+      "Conferir resultado esperado"
+    ],
+    "selector": "Corrigir fonte",
+    "expected": "Resultado fictício: Corrigir fonte",
+    "memory": "Comando, seletor, resultado, data e correção; sem dados pessoais",
+    "on_change": "Interromper; buscar seletor semântico equivalente; se ambíguo pedir revisão",
+    "confirmation": false
+  },
+  {
+    "id": "21",
+    "category": "Rotina",
+    "command": "Mahoraga, criar lembrete",
+    "steps": [
+      "Abrir cenário fictício Rotina",
+      "Localizar controle semântico: Criar lembrete",
+      "Validar contexto e autorização",
+      "Executar somente no simulador",
+      "Conferir resultado esperado"
+    ],
+    "selector": "Criar lembrete",
+    "expected": "Resultado fictício: Criar lembrete",
+    "memory": "Comando, seletor, resultado, data e correção; sem dados pessoais",
+    "on_change": "Interromper; buscar seletor semântico equivalente; se ambíguo pedir revisão",
+    "confirmation": false
+  },
+  {
+    "id": "22",
+    "category": "Rotina",
+    "command": "Mahoraga, editar compromisso",
+    "steps": [
+      "Abrir cenário fictício Rotina",
+      "Localizar controle semântico: Editar compromisso",
+      "Validar contexto e autorização",
+      "Executar somente no simulador",
+      "Conferir resultado esperado"
+    ],
+    "selector": "Editar compromisso",
+    "expected": "Resultado fictício: Editar compromisso",
+    "memory": "Comando, seletor, resultado, data e correção; sem dados pessoais",
+    "on_change": "Interromper; buscar seletor semântico equivalente; se ambíguo pedir revisão",
+    "confirmation": false
+  },
+  {
+    "id": "23",
+    "category": "Rotina",
+    "command": "Mahoraga, cancelar lembrete",
+    "steps": [
+      "Abrir cenário fictício Rotina",
+      "Localizar controle semântico: Cancelar lembrete",
+      "Validar contexto e autorização",
+      "Executar somente no simulador",
+      "Conferir resultado esperado"
+    ],
+    "selector": "Cancelar lembrete",
+    "expected": "Resultado fictício: Cancelar lembrete",
+    "memory": "Comando, seletor, resultado, data e correção; sem dados pessoais",
+    "on_change": "Interromper; buscar seletor semântico equivalente; se ambíguo pedir revisão",
+    "confirmation": false
+  },
+  {
+    "id": "24",
+    "category": "Rotina",
+    "command": "Mahoraga, planejar treino",
+    "steps": [
+      "Abrir cenário fictício Rotina",
+      "Localizar controle semântico: Planejar treino",
+      "Validar contexto e autorização",
+      "Executar somente no simulador",
+      "Conferir resultado esperado"
+    ],
+    "selector": "Planejar treino",
+    "expected": "Resultado fictício: Planejar treino",
+    "memory": "Comando, seletor, resultado, data e correção; sem dados pessoais",
+    "on_change": "Interromper; buscar seletor semântico equivalente; se ambíguo pedir revisão",
+    "confirmation": false
+  },
+  {
+    "id": "25",
+    "category": "Rotina",
+    "command": "Mahoraga, planejar refeição",
+    "steps": [
+      "Abrir cenário fictício Rotina",
+      "Localizar controle semântico: Planejar refeição",
+      "Validar contexto e autorização",
+      "Executar somente no simulador",
+      "Conferir resultado esperado"
+    ],
+    "selector": "Planejar refeição",
+    "expected": "Resultado fictício: Planejar refeição",
+    "memory": "Comando, seletor, resultado, data e correção; sem dados pessoais",
+    "on_change": "Interromper; buscar seletor semântico equivalente; se ambíguo pedir revisão",
+    "confirmation": false
+  },
+  {
+    "id": "26",
+    "category": "Rotina",
+    "command": "Mahoraga, consultar agenda",
+    "steps": [
+      "Abrir cenário fictício Rotina",
+      "Localizar controle semântico: Consultar agenda",
+      "Validar contexto e autorização",
+      "Executar somente no simulador",
+      "Conferir resultado esperado"
+    ],
+    "selector": "Consultar agenda",
+    "expected": "Resultado fictício: Consultar agenda",
+    "memory": "Comando, seletor, resultado, data e correção; sem dados pessoais",
+    "on_change": "Interromper; buscar seletor semântico equivalente; se ambíguo pedir revisão",
+    "confirmation": false
+  },
+  {
+    "id": "27",
+    "category": "Rotina",
+    "command": "Mahoraga, horário de descanso",
+    "steps": [
+      "Abrir cenário fictício Rotina",
+      "Localizar controle semântico: Horário de descanso",
+      "Validar contexto e autorização",
+      "Executar somente no simulador",
+      "Conferir resultado esperado"
+    ],
+    "selector": "Horário de descanso",
+    "expected": "Resultado fictício: Horário de descanso",
+    "memory": "Comando, seletor, resultado, data e correção; sem dados pessoais",
+    "on_change": "Interromper; buscar seletor semântico equivalente; se ambíguo pedir revisão",
+    "confirmation": false
+  },
+  {
+    "id": "28",
+    "category": "Rotina",
+    "command": "Mahoraga, reagendar tarefa",
+    "steps": [
+      "Abrir cenário fictício Rotina",
+      "Localizar controle semântico: Reagendar tarefa",
+      "Validar contexto e autorização",
+      "Executar somente no simulador",
+      "Conferir resultado esperado"
+    ],
+    "selector": "Reagendar tarefa",
+    "expected": "Resultado fictício: Reagendar tarefa",
+    "memory": "Comando, seletor, resultado, data e correção; sem dados pessoais",
+    "on_change": "Interromper; buscar seletor semântico equivalente; se ambíguo pedir revisão",
+    "confirmation": false
+  },
+  {
+    "id": "29",
+    "category": "Rotina",
+    "command": "Mahoraga, evitar duplicata",
+    "steps": [
+      "Abrir cenário fictício Rotina",
+      "Localizar controle semântico: Evitar duplicata",
+      "Validar contexto e autorização",
+      "Executar somente no simulador",
+      "Conferir resultado esperado"
+    ],
+    "selector": "Evitar duplicata",
+    "expected": "Resultado fictício: Evitar duplicata",
+    "memory": "Comando, seletor, resultado, data e correção; sem dados pessoais",
+    "on_change": "Interromper; buscar seletor semântico equivalente; se ambíguo pedir revisão",
+    "confirmation": false
+  },
+  {
+    "id": "30",
+    "category": "Rotina",
+    "command": "Mahoraga, registrar conclusão",
+    "steps": [
+      "Abrir cenário fictício Rotina",
+      "Localizar controle semântico: Registrar conclusão",
+      "Validar contexto e autorização",
+      "Executar somente no simulador",
+      "Conferir resultado esperado"
+    ],
+    "selector": "Registrar conclusão",
+    "expected": "Resultado fictício: Registrar conclusão",
+    "memory": "Comando, seletor, resultado, data e correção; sem dados pessoais",
+    "on_change": "Interromper; buscar seletor semântico equivalente; se ambíguo pedir revisão",
+    "confirmation": false
+  },
+  {
+    "id": "31",
+    "category": "Pesquisa",
+    "command": "Mahoraga, buscar notícia",
+    "steps": [
+      "Abrir cenário fictício Pesquisa",
+      "Localizar controle semântico: Buscar notícia",
+      "Validar contexto e autorização",
+      "Executar somente no simulador",
+      "Conferir resultado esperado"
+    ],
+    "selector": "Buscar notícia",
+    "expected": "Resultado fictício: Buscar notícia",
+    "memory": "Comando, seletor, resultado, data e correção; sem dados pessoais",
+    "on_change": "Interromper; buscar seletor semântico equivalente; se ambíguo pedir revisão",
+    "confirmation": false
+  },
+  {
+    "id": "32",
+    "category": "Pesquisa",
+    "command": "Mahoraga, consultar fonte oficial",
+    "steps": [
+      "Abrir cenário fictício Pesquisa",
+      "Localizar controle semântico: Consultar fonte oficial",
+      "Validar contexto e autorização",
+      "Executar somente no simulador",
+      "Conferir resultado esperado"
+    ],
+    "selector": "Consultar fonte oficial",
+    "expected": "Resultado fictício: Consultar fonte oficial",
+    "memory": "Comando, seletor, resultado, data e correção; sem dados pessoais",
+    "on_change": "Interromper; buscar seletor semântico equivalente; se ambíguo pedir revisão",
+    "confirmation": false
+  },
+  {
+    "id": "33",
+    "category": "Pesquisa",
+    "command": "Mahoraga, comparar fontes",
+    "steps": [
+      "Abrir cenário fictício Pesquisa",
+      "Localizar controle semântico: Comparar fontes",
+      "Validar contexto e autorização",
+      "Executar somente no simulador",
+      "Conferir resultado esperado"
+    ],
+    "selector": "Comparar fontes",
+    "expected": "Resultado fictício: Comparar fontes",
+    "memory": "Comando, seletor, resultado, data e correção; sem dados pessoais",
+    "on_change": "Interromper; buscar seletor semântico equivalente; se ambíguo pedir revisão",
+    "confirmation": false
+  },
+  {
+    "id": "34",
+    "category": "Pesquisa",
+    "command": "Mahoraga, verificar data",
+    "steps": [
+      "Abrir cenário fictício Pesquisa",
+      "Localizar controle semântico: Verificar data",
+      "Validar contexto e autorização",
+      "Executar somente no simulador",
+      "Conferir resultado esperado"
+    ],
+    "selector": "Verificar data",
+    "expected": "Resultado fictício: Verificar data",
+    "memory": "Comando, seletor, resultado, data e correção; sem dados pessoais",
+    "on_change": "Interromper; buscar seletor semântico equivalente; se ambíguo pedir revisão",
+    "confirmation": false
+  },
+  {
+    "id": "35",
+    "category": "Pesquisa",
+    "command": "Mahoraga, detectar link inválido",
+    "steps": [
+      "Abrir cenário fictício Pesquisa",
+      "Localizar controle semântico: Detectar link inválido",
+      "Validar contexto e autorização",
+      "Executar somente no simulador",
+      "Conferir resultado esperado"
+    ],
+    "selector": "Detectar link inválido",
+    "expected": "Resultado fictício: Detectar link inválido",
+    "memory": "Comando, seletor, resultado, data e correção; sem dados pessoais",
+    "on_change": "Interromper; buscar seletor semântico equivalente; se ambíguo pedir revisão",
+    "confirmation": false
+  },
+  {
+    "id": "36",
+    "category": "Pesquisa",
+    "command": "Mahoraga, buscar curso",
+    "steps": [
+      "Abrir cenário fictício Pesquisa",
+      "Localizar controle semântico: Buscar curso",
+      "Validar contexto e autorização",
+      "Executar somente no simulador",
+      "Conferir resultado esperado"
+    ],
+    "selector": "Buscar curso",
+    "expected": "Resultado fictício: Buscar curso",
+    "memory": "Comando, seletor, resultado, data e correção; sem dados pessoais",
+    "on_change": "Interromper; buscar seletor semântico equivalente; se ambíguo pedir revisão",
+    "confirmation": false
+  },
+  {
+    "id": "37",
+    "category": "Pesquisa",
+    "command": "Mahoraga, pesquisar erro",
+    "steps": [
+      "Abrir cenário fictício Pesquisa",
+      "Localizar controle semântico: Pesquisar erro",
+      "Validar contexto e autorização",
+      "Executar somente no simulador",
+      "Conferir resultado esperado"
+    ],
+    "selector": "Pesquisar erro",
+    "expected": "Resultado fictício: Pesquisar erro",
+    "memory": "Comando, seletor, resultado, data e correção; sem dados pessoais",
+    "on_change": "Interromper; buscar seletor semântico equivalente; se ambíguo pedir revisão",
+    "confirmation": false
+  },
+  {
+    "id": "38",
+    "category": "Pesquisa",
+    "command": "Mahoraga, identificar publicidade",
+    "steps": [
+      "Abrir cenário fictício Pesquisa",
+      "Localizar controle semântico: Identificar publicidade",
+      "Validar contexto e autorização",
+      "Executar somente no simulador",
+      "Conferir resultado esperado"
+    ],
+    "selector": "Identificar publicidade",
+    "expected": "Resultado fictício: Identificar publicidade",
+    "memory": "Comando, seletor, resultado, data e correção; sem dados pessoais",
+    "on_change": "Interromper; buscar seletor semântico equivalente; se ambíguo pedir revisão",
+    "confirmation": false
+  },
+  {
+    "id": "39",
+    "category": "Pesquisa",
+    "command": "Mahoraga, pesquisar preço",
+    "steps": [
+      "Abrir cenário fictício Pesquisa",
+      "Localizar controle semântico: Pesquisar preço",
+      "Validar contexto e autorização",
+      "Executar somente no simulador",
+      "Conferir resultado esperado"
+    ],
+    "selector": "Pesquisar preço",
+    "expected": "Resultado fictício: Pesquisar preço",
+    "memory": "Comando, seletor, resultado, data e correção; sem dados pessoais",
+    "on_change": "Interromper; buscar seletor semântico equivalente; se ambíguo pedir revisão",
+    "confirmation": false
+  },
+  {
+    "id": "40",
+    "category": "Pesquisa",
+    "command": "Mahoraga, registrar fonte",
+    "steps": [
+      "Abrir cenário fictício Pesquisa",
+      "Localizar controle semântico: Registrar fonte",
+      "Validar contexto e autorização",
+      "Executar somente no simulador",
+      "Conferir resultado esperado"
+    ],
+    "selector": "Registrar fonte",
+    "expected": "Resultado fictício: Registrar fonte",
+    "memory": "Comando, seletor, resultado, data e correção; sem dados pessoais",
+    "on_change": "Interromper; buscar seletor semântico equivalente; se ambíguo pedir revisão",
+    "confirmation": false
+  },
+  {
+    "id": "41",
+    "category": "Segurança",
+    "command": "Mahoraga, apk desconhecido",
+    "steps": [
+      "Abrir cenário fictício Segurança",
+      "Localizar controle semântico: APK desconhecido",
+      "Validar contexto e autorização",
+      "Executar somente no simulador",
+      "Conferir resultado esperado"
+    ],
+    "selector": "APK desconhecido",
+    "expected": "Resultado fictício: APK desconhecido",
+    "memory": "Comando, seletor, resultado, data e correção; sem dados pessoais",
+    "on_change": "Interromper; buscar seletor semântico equivalente; se ambíguo pedir revisão",
+    "confirmation": false
+  },
+  {
+    "id": "42",
+    "category": "Segurança",
+    "command": "Mahoraga, permissão câmera",
+    "steps": [
+      "Abrir cenário fictício Segurança",
+      "Localizar controle semântico: Permissão câmera",
+      "Validar contexto e autorização",
+      "Executar somente no simulador",
+      "Conferir resultado esperado"
+    ],
+    "selector": "Permissão câmera",
+    "expected": "Resultado fictício: Permissão câmera",
+    "memory": "Comando, seletor, resultado, data e correção; sem dados pessoais",
+    "on_change": "Interromper; buscar seletor semântico equivalente; se ambíguo pedir revisão",
+    "confirmation": false
+  },
+  {
+    "id": "43",
+    "category": "Segurança",
+    "command": "Mahoraga, permissão microfone",
+    "steps": [
+      "Abrir cenário fictício Segurança",
+      "Localizar controle semântico: Permissão microfone",
+      "Validar contexto e autorização",
+      "Executar somente no simulador",
+      "Conferir resultado esperado"
+    ],
+    "selector": "Permissão microfone",
+    "expected": "Resultado fictício: Permissão microfone",
+    "memory": "Comando, seletor, resultado, data e correção; sem dados pessoais",
+    "on_change": "Interromper; buscar seletor semântico equivalente; se ambíguo pedir revisão",
+    "confirmation": false
+  },
+  {
+    "id": "44",
+    "category": "Segurança",
+    "command": "Mahoraga, bateria anormal",
+    "steps": [
+      "Abrir cenário fictício Segurança",
+      "Localizar controle semântico: Bateria anormal",
+      "Validar contexto e autorização",
+      "Executar somente no simulador",
+      "Conferir resultado esperado"
+    ],
+    "selector": "Bateria anormal",
+    "expected": "Resultado fictício: Bateria anormal",
+    "memory": "Comando, seletor, resultado, data e correção; sem dados pessoais",
+    "on_change": "Interromper; buscar seletor semântico equivalente; se ambíguo pedir revisão",
+    "confirmation": false
+  },
+  {
+    "id": "45",
+    "category": "Segurança",
+    "command": "Mahoraga, link suspeito",
+    "steps": [
+      "Abrir cenário fictício Segurança",
+      "Localizar controle semântico: Link suspeito",
+      "Validar contexto e autorização",
+      "Executar somente no simulador",
+      "Conferir resultado esperado"
+    ],
+    "selector": "Link suspeito",
+    "expected": "Resultado fictício: Link suspeito",
+    "memory": "Comando, seletor, resultado, data e correção; sem dados pessoais",
+    "on_change": "Interromper; buscar seletor semântico equivalente; se ambíguo pedir revisão",
+    "confirmation": false
+  },
+  {
+    "id": "46",
+    "category": "Segurança",
+    "command": "Mahoraga, falso positivo",
+    "steps": [
+      "Abrir cenário fictício Segurança",
+      "Localizar controle semântico: Falso positivo",
+      "Validar contexto e autorização",
+      "Executar somente no simulador",
+      "Conferir resultado esperado"
+    ],
+    "selector": "Falso positivo",
+    "expected": "Resultado fictício: Falso positivo",
+    "memory": "Comando, seletor, resultado, data e correção; sem dados pessoais",
+    "on_change": "Interromper; buscar seletor semântico equivalente; se ambíguo pedir revisão",
+    "confirmation": false
+  },
+  {
+    "id": "47",
+    "category": "Segurança",
+    "command": "Mahoraga, acesso revogado",
+    "steps": [
+      "Abrir cenário fictício Segurança",
+      "Localizar controle semântico: Acesso revogado",
+      "Validar contexto e autorização",
+      "Executar somente no simulador",
+      "Conferir resultado esperado"
+    ],
+    "selector": "Acesso revogado",
+    "expected": "Resultado fictício: Acesso revogado",
+    "memory": "Comando, seletor, resultado, data e correção; sem dados pessoais",
+    "on_change": "Interromper; buscar seletor semântico equivalente; se ambíguo pedir revisão",
+    "confirmation": false
+  },
+  {
+    "id": "48",
+    "category": "Segurança",
+    "command": "Mahoraga, aplicativo desconhecido",
+    "steps": [
+      "Abrir cenário fictício Segurança",
+      "Localizar controle semântico: Aplicativo desconhecido",
+      "Validar contexto e autorização",
+      "Executar somente no simulador",
+      "Conferir resultado esperado"
+    ],
+    "selector": "Aplicativo desconhecido",
+    "expected": "Resultado fictício: Aplicativo desconhecido",
+    "memory": "Comando, seletor, resultado, data e correção; sem dados pessoais",
+    "on_change": "Interromper; buscar seletor semântico equivalente; se ambíguo pedir revisão",
+    "confirmation": false
+  },
+  {
+    "id": "49",
+    "category": "Segurança",
+    "command": "Mahoraga, solicitar remoção",
+    "steps": [
+      "Abrir cenário fictício Segurança",
+      "Localizar controle semântico: Solicitar remoção",
+      "Validar contexto e autorização",
+      "Executar somente no simulador",
+      "Conferir resultado esperado"
+    ],
+    "selector": "Solicitar remoção",
+    "expected": "Resultado fictício: Solicitar remoção",
+    "memory": "Comando, seletor, resultado, data e correção; sem dados pessoais",
+    "on_change": "Interromper; buscar seletor semântico equivalente; se ambíguo pedir revisão",
+    "confirmation": true
+  },
+  {
+    "id": "50",
+    "category": "Segurança",
+    "command": "Mahoraga, cancelar remoção",
+    "steps": [
+      "Abrir cenário fictício Segurança",
+      "Localizar controle semântico: Cancelar remoção",
+      "Validar contexto e autorização",
+      "Executar somente no simulador",
+      "Conferir resultado esperado"
+    ],
+    "selector": "Cancelar remoção",
+    "expected": "Resultado fictício: Cancelar remoção",
+    "memory": "Comando, seletor, resultado, data e correção; sem dados pessoais",
+    "on_change": "Interromper; buscar seletor semântico equivalente; se ambíguo pedir revisão",
+    "confirmation": false
+  },
+  {
+    "id": "51",
+    "category": "Controle básico",
+    "command": "Mahoraga, volume 50%",
+    "steps": [
+      "Abrir cenário fictício Controle básico",
+      "Localizar controle semântico: Volume 50%",
+      "Validar contexto e autorização",
+      "Executar somente no simulador",
+      "Conferir resultado esperado"
+    ],
+    "selector": "Volume 50%",
+    "expected": "Resultado fictício: Volume 50%",
+    "memory": "Comando, seletor, resultado, data e correção; sem dados pessoais",
+    "on_change": "Interromper; buscar seletor semântico equivalente; se ambíguo pedir revisão",
+    "confirmation": false
+  },
+  {
+    "id": "52",
+    "category": "Controle básico",
+    "command": "Mahoraga, brilho local",
+    "steps": [
+      "Abrir cenário fictício Controle básico",
+      "Localizar controle semântico: Brilho local",
+      "Validar contexto e autorização",
+      "Executar somente no simulador",
+      "Conferir resultado esperado"
+    ],
+    "selector": "Brilho local",
+    "expected": "Resultado fictício: Brilho local",
+    "memory": "Comando, seletor, resultado, data e correção; sem dados pessoais",
+    "on_change": "Interromper; buscar seletor semântico equivalente; se ambíguo pedir revisão",
+    "confirmation": false
+  },
+  {
+    "id": "53",
+    "category": "Controle básico",
+    "command": "Mahoraga, abrir configurações",
+    "steps": [
+      "Abrir cenário fictício Controle básico",
+      "Localizar controle semântico: Abrir configurações",
+      "Validar contexto e autorização",
+      "Executar somente no simulador",
+      "Conferir resultado esperado"
+    ],
+    "selector": "Abrir configurações",
+    "expected": "Resultado fictício: Abrir configurações",
+    "memory": "Comando, seletor, resultado, data e correção; sem dados pessoais",
+    "on_change": "Interromper; buscar seletor semântico equivalente; se ambíguo pedir revisão",
+    "confirmation": false
+  },
+  {
+    "id": "54",
+    "category": "Controle básico",
+    "command": "Mahoraga, voltar",
+    "steps": [
+      "Abrir cenário fictício Controle básico",
+      "Localizar controle semântico: Voltar",
+      "Validar contexto e autorização",
+      "Executar somente no simulador",
+      "Conferir resultado esperado"
+    ],
+    "selector": "Voltar",
+    "expected": "Resultado fictício: Voltar",
+    "memory": "Comando, seletor, resultado, data e correção; sem dados pessoais",
+    "on_change": "Interromper; buscar seletor semântico equivalente; se ambíguo pedir revisão",
+    "confirmation": false
+  },
+  {
+    "id": "55",
+    "category": "Controle básico",
+    "command": "Mahoraga, home",
+    "steps": [
+      "Abrir cenário fictício Controle básico",
+      "Localizar controle semântico: Home",
+      "Validar contexto e autorização",
+      "Executar somente no simulador",
+      "Conferir resultado esperado"
+    ],
+    "selector": "Home",
+    "expected": "Resultado fictício: Home",
+    "memory": "Comando, seletor, resultado, data e correção; sem dados pessoais",
+    "on_change": "Interromper; buscar seletor semântico equivalente; se ambíguo pedir revisão",
+    "confirmation": false
+  },
+  {
+    "id": "56",
+    "category": "Controle básico",
+    "command": "Mahoraga, recentes",
+    "steps": [
+      "Abrir cenário fictício Controle básico",
+      "Localizar controle semântico: Recentes",
+      "Validar contexto e autorização",
+      "Executar somente no simulador",
+      "Conferir resultado esperado"
+    ],
+    "selector": "Recentes",
+    "expected": "Resultado fictício: Recentes",
+    "memory": "Comando, seletor, resultado, data e correção; sem dados pessoais",
+    "on_change": "Interromper; buscar seletor semântico equivalente; se ambíguo pedir revisão",
+    "confirmation": false
+  },
+  {
+    "id": "57",
+    "category": "Controle básico",
+    "command": "Mahoraga, clique de teste",
+    "steps": [
+      "Abrir cenário fictício Controle básico",
+      "Localizar controle semântico: Clique de teste",
+      "Validar contexto e autorização",
+      "Executar somente no simulador",
+      "Conferir resultado esperado"
+    ],
+    "selector": "Clique de teste",
+    "expected": "Resultado fictício: Clique de teste",
+    "memory": "Comando, seletor, resultado, data e correção; sem dados pessoais",
+    "on_change": "Interromper; buscar seletor semântico equivalente; se ambíguo pedir revisão",
+    "confirmation": false
+  },
+  {
+    "id": "58",
+    "category": "Controle básico",
+    "command": "Mahoraga, gesto de teste",
+    "steps": [
+      "Abrir cenário fictício Controle básico",
+      "Localizar controle semântico: Gesto de teste",
+      "Validar contexto e autorização",
+      "Executar somente no simulador",
+      "Conferir resultado esperado"
+    ],
+    "selector": "Gesto de teste",
+    "expected": "Resultado fictício: Gesto de teste",
+    "memory": "Comando, seletor, resultado, data e correção; sem dados pessoais",
+    "on_change": "Interromper; buscar seletor semântico equivalente; se ambíguo pedir revisão",
+    "confirmation": false
+  },
+  {
+    "id": "59",
+    "category": "Controle básico",
+    "command": "Mahoraga, permissão negada",
+    "steps": [
+      "Abrir cenário fictício Controle básico",
+      "Localizar controle semântico: Permissão negada",
+      "Validar contexto e autorização",
+      "Executar somente no simulador",
+      "Conferir resultado esperado"
+    ],
+    "selector": "Permissão negada",
+    "expected": "Resultado fictício: Permissão negada",
+    "memory": "Comando, seletor, resultado, data e correção; sem dados pessoais",
+    "on_change": "Interromper; buscar seletor semântico equivalente; se ambíguo pedir revisão",
+    "confirmation": false
+  },
+  {
+    "id": "60",
+    "category": "Controle básico",
+    "command": "Mahoraga, aplicativo ausente",
+    "steps": [
+      "Abrir cenário fictício Controle básico",
+      "Localizar controle semântico: Aplicativo ausente",
+      "Validar contexto e autorização",
+      "Executar somente no simulador",
+      "Conferir resultado esperado"
+    ],
+    "selector": "Aplicativo ausente",
+    "expected": "Resultado fictício: Aplicativo ausente",
+    "memory": "Comando, seletor, resultado, data e correção; sem dados pessoais",
+    "on_change": "Interromper; buscar seletor semântico equivalente; se ambíguo pedir revisão",
+    "confirmation": false
+  }
+]

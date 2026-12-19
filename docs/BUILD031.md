@@ -1,0 +1,3 @@
+17/12/2026 — v0.31
+Base: ZIP v0.30 recuperado. Autorização NEXUS vinculada ao modelo, validade provisória de 60 segundos, consumo sincronizado. Compose fornece elapsedRealtime (inclui suspensão); relógio JVM injetável para testes. Referência: https://developer.android.com/reference/android/os/SystemClock
+Testes: 16 verificações Kotlin, 21 testes Python de segurança e 9 do laboratório original. Sem rede, sem registros reais. Alterações Android não compiladas; roteador secundário não auditado; confirmação não biométrica; prazo escolhido como padrão provisório. A autorização não cancela uma conexão já iniciada. RH LOCK e Etapa 8 permanecem restritos. Nenhum serviço externo acionado.

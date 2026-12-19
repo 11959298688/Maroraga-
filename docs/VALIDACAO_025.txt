@@ -1,0 +1,34 @@
+test_backup (test_check_rh_manifest.Test.test_backup) ... ok
+test_clean (test_check_rh_manifest.Test.test_clean) ... ok
+test_deep_link (test_check_rh_manifest.Test.test_deep_link) ... ok
+test_permission (test_check_rh_manifest.Test.test_permission) ... ok
+test_permission23 (test_check_rh_manifest.Test.test_permission23) ... ok
+test_provider (test_check_rh_manifest.Test.test_provider) ... ok
+test_shared_uid (test_check_rh_manifest.Test.test_shared_uid) ... ok
+test_clean (test_check_rh_source.SourceTests.test_clean) ... ok
+test_dependency (test_check_rh_source.SourceTests.test_dependency) ... ok
+test_extra (test_check_rh_source.SourceTests.test_extra) ... ok
+test_ipc (test_check_rh_source.SourceTests.test_ipc) ... ok
+test_missing (test_check_rh_source.SourceTests.test_missing) ... ok
+test_network (test_check_rh_source.SourceTests.test_network) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.020s
+
+OK
+RH source inventory passed
+RH LOCK manifest policy passed: rh-isolated/src/main/AndroidManifest.xml
+test_approval (test_lab.LabTests.test_approval) ... ok
+test_auth (test_lab.LabTests.test_auth) ... ok
+test_date (test_lab.LabTests.test_date) ... ok
+test_duplicate (test_lab.LabTests.test_duplicate) ... ok
+test_failure (test_lab.LabTests.test_failure) ... ok
+test_fields (test_lab.LabTests.test_fields) ... ok
+test_group (test_lab.LabTests.test_group) ... ok
+test_midnight (test_lab.LabTests.test_midnight) ... ok
+test_year (test_lab.LabTests.test_year) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.001s
+
+OK

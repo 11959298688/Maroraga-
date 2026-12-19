@@ -1,0 +1,59 @@
+=== tools ===
+......................................
+----------------------------------------------------------------------
+Ran 38 tests in 4.528s
+
+OK
+=== multiplatform ===
+............
+----------------------------------------------------------------------
+Ran 12 tests in 5.131s
+
+OK
+=== training/original_lab_01 ===
+.........
+----------------------------------------------------------------------
+Ran 9 tests in 0.000s
+
+OK
+=== creative_tools ===
+.......
+----------------------------------------------------------------------
+Ran 7 tests in 1.244s
+
+OK
+=== admin_tools ===
+........
+----------------------------------------------------------------------
+Ran 8 tests in 0.018s
+
+OK
+=== training/project_assistant ===
+...........
+----------------------------------------------------------------------
+Ran 11 tests in 0.001s
+
+OK
+✔ web público usa regras sem nenhuma chamada API (6.692928ms)
+✔ chat local exige consentimento e não transmite credencial (2.839639ms)
+✔ RH bloqueado e edição revoga autorização (1.518988ms)
+✔ verificação em curso não permite enviar antes do modo conhecido (2.103795ms)
+✔ preparar teste exige novo consentimento e limpa contexto (1.51365ms)
+✔ erro do motor é indicado sem fallback (1.275413ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 124.366856
+RH source inventory passed
+RH LOCK manifest policy passed: rh-isolated/src/main/AndroidManifest.xml
+
+Totals: 85 Python + 6 Node = 91 passed. HTTP fixture, not inference. Node DOM mock, not a real browser.
+Three new Android JUnit methods not executed (Gradle/SDK/JDK17 absent).
+Static Kotlin/CI source guards included in Python tests, not compilation.
+CI workflows edited locally and YAML parsed, not executed.
+Java 21 only locally. No Gradle, Android SDK, adb, llama-server or GGUF found in PATH/common workspace paths.
+No APK, model downloads, paid services, deployment, publication, or real RH activity.

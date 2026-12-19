@@ -1,0 +1,3 @@
+# Core 042 — preparação local
+18/12/2026. Base: Core041, 150017 bytes. Adiciona política de prontidão para modelos locais, ainda não ligada à UI. 11 verificações Kotlin/JVM aprovadas com entradas sintéticas. Não é verificação de hash real, benchmark ou inferência: os indicadores são entradas que deverão vir do instalador e do motor. Nenhuma rede ou download no módulo. RH textual é defesa complementar. As duas correções Kotlin anteriores foram localizadas. Gradle e adb ausentes do PATH. Sem APK, publicação ou chamadas a provedores. Próximo passo: ligar a política a um instalador consentido e a um motor real, sem fallback externo automático.
+Referência: https://github.com/ggml-org/llama.cpp/blob/master/docs/android.md

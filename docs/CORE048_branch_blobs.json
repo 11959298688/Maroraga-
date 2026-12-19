@@ -1,0 +1,70 @@
+[
+  {
+    "path": "admin_tools/README.md",
+    "sha": "d0ed75520a6c038070cc03640f836b7b8bfbd328"
+  },
+  {
+    "path": "admin_tools/requirements-test.txt",
+    "sha": "97074b46d51258a2fda929e657c9723c34e9aa9b"
+  },
+  {
+    "path": "admin_tools/requirements.txt",
+    "sha": "1d8823262d8954a34e186f9f3b4ebafac5d276f8"
+  },
+  {
+    "path": "admin_tools/spreadsheet.py",
+    "sha": "892aa26441c1deca455c563744697fc549fd5cd6"
+  },
+  {
+    "path": "admin_tools/test_spreadsheet.py",
+    "sha": "fa06920612ee46396c4beaf33a3b13b13fdeae6e"
+  },
+  {
+    "path": "creative_tools/README.md",
+    "sha": "4f77f9ec7e1b9c62786365990fd2f3321bd3ffbc"
+  },
+  {
+    "path": "creative_tools/editor.py",
+    "sha": "f4ccc86d607f8d4ffdaa532aff3ae6eec0d377f5"
+  },
+  {
+    "path": "creative_tools/test_editor.py",
+    "sha": "ab59da78c036190d308f388bb44f064a5acafbd4"
+  },
+  {
+    "path": "docs/DEV_QUALITY_TOOLS.md",
+    "sha": "821f4bbe1e4e61ca3d835776d7a58990bcd7ea04"
+  },
+  {
+    "path": "docs/FUSION_CORE_CANDIDATOS.md",
+    "sha": "e8b64429ce39f90be178cd10dc18af0ab09960fc"
+  },
+  {
+    "path": "docs/KNOWLEDGE_CLOUD_PLAN.md",
+    "sha": "ea506ac3ba2660ca23bfd1e2e71a97731dfd5de1"
+  },
+  {
+    "path": "docs/REMOTE_WORK_EVOLUTION.md",
+    "sha": "05c125fc928a91619097382ead2e733e4bff452e"
+  },
+  {
+    "path": "training/model_sources.json",
+    "sha": "60539a263dd90c83653168d6c5137b1b25807b26"
+  },
+  {
+    "path": "training/project_assistant/README.md",
+    "sha": "7e532c27916ce8ca883192b7d41393a7b04be3b1"
+  },
+  {
+    "path": "training/project_assistant/cases.json",
+    "sha": "4a78bcdb8f74248b4bfbe1169e08c2e9b973088d"
+  },
+  {
+    "path": "training/project_assistant/eval.py",
+    "sha": "51409b4e5f831b2a7b9374adc65161ad3bde98f0"
+  },
+  {
+    "path": "training/project_assistant/test_eval.py",
+    "sha": "ccb5bacfcc3f3c02f9a14cab9e4076cb893b3fdd"
+  }
+]

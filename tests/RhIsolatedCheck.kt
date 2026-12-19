@@ -1,0 +1,4 @@
+import com.mahoraga.rhreview.ReviewPolicy
+fun main(){val s="2030-12-31T22:00";val e="2031-01-01T06:00";val a="2031-01-01T01:00"
+ fun r(x:String="",m:String="",c:Boolean=true,real:Boolean=false)=ReviewPolicy.review(s,e,a,x,m,c,real)
+ check(r(real=true).status.startsWith("BLOQUEADO"));check(r(c=false).status.startsWith("Confirmação"));check(r().actual=="2031-01-01");check(r().shift=="2030-12-31");check(r(a+":30").status.startsWith("Duplicidade"));check(r(m=a).status.startsWith("Horário localizado"));check(r(m="$a\n$a").status.startsWith("Espelho duplicado"));check(r(m="bad").status.startsWith("Espelho inválido"));check(r().status.startsWith("Não localizado"));check(ReviewPolicy.review(s,"2031-01-02T06:00",a,"","",true).status.startsWith("Janela inválida"));println("10/10 testes Kotlin aprovados — fixtures técnicas")}

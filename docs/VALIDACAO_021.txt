@@ -1,0 +1,3 @@
+9/9 RH LOCK: fixtures isoladas, sem rede ou escrita
+6 checks passed
+XML analisados: 3; arquivos anteriores ausentes: 0. Android não compilado.

@@ -1,0 +1,8 @@
+# v0.20 — consolidação alpha
+Base v0.19. Pesquisa ilustrativa, rotina Room, painel Room e modo discreto local acrescentados. Configurações, overlay e FIELD anteriores preservados, sem redesign completo. Não há métricas inventadas. Pesquisa não consulta fontes automaticamente. Rotina não agenda notificações; ordenação não altera horários. Modo discreto não protege outros apps. Layout usa BoxWithConstraints 720dp, não WindowSizeClass. Barra inferior ainda rolável. Nenhuma garantia de FPS.
+## Compilar
+Android Studio: abrir raiz, JDK 17, SDK 35, Gradle 8.9. Se necessário, com Gradle instalado: gradle wrapper --gradle-version 8.9. Executar ./gradlew assembleDebug testDebugUnitTest (Windows gradlew.bat). APK app/build/outputs/apk/debug/app-debug.apk. Ativar depuração USB e autorizar computador; adb install -r app/build/outputs/apk/debug/app-debug.apk. Não desinstalar versão anterior sem backup autorizado.
+## Teste físico pendente
+Abrir todas as telas em retrato e paisagem; negar/revogar permissões de microfone, câmera, localização, calendário, notificações, overlay e acessibilidade; verificar saída do FIELD e GHOST; testar SOS apenas com simulação; verificar Room após reiniciar; testar modo econômico NEXUS sem chamadas pagas. Não acessar TOTVS. Medir gfxinfo com adb shell dumpsys gfxinfo com.mahoraga.ai reset, usar 30s e repetir sem reset. Usar profiler para CPU, memória, bateria e temperatura. Não afirmar 60/30fps sem medição.
+## RH LOCK
+Somente revisão simulada, sem envio, sem criação de registros. Testes booleanos de autenticação não são biometria Android real. Não inserir dados RH em NEXUS.

@@ -1,0 +1,12 @@
+.............
+----------------------------------------------------------------------
+Ran 13 tests in 0.017s
+
+OK
+RH source inventory passed
+RH LOCK manifest policy passed: rh-isolated/src/main/AndroidManifest.xml
+.........
+----------------------------------------------------------------------
+Ran 9 tests in 0.000s
+
+OK

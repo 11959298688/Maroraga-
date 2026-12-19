@@ -1,0 +1,1 @@
+Protótipo independente de regras, sem Android, OCR, rede ou IA externa. Baseado na revisão visual de sete capturas do Meu RH; não inclui as imagens nem dados de login. Biometria e sucesso são entradas simuladas, não verificações reais. Janela de 16h é hipótese de teste, não regra oficial do RH. Execute python test_lab.py. Nenhuma batida real é enviada.

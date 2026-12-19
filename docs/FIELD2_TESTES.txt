@@ -1,0 +1,1 @@
+6/6 verifica??es de pol?tica OCR aprovadas (JVM; sem c?mera ou ML Kit)

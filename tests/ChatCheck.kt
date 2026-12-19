@@ -1,0 +1,2 @@
+import com.mahoraga.ai.ui.ChatPolicy
+fun main(){check(ChatPolicy.sourceAllowed("https://example.org/a"));check(!ChatPolicy.sourceAllowed("javascript:alert(1)"));check(!ChatPolicy.sourceAllowed("http://example.org"));check(!ChatPolicy.sourceAllowed("https://user@example.org"));check(ChatPolicy.reply("registrar ponto").contains("nem executa ações externas"));check(ChatPolicy.reply(" ").isEmpty());println("6 checks passed")}

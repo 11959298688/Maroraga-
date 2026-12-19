@@ -1,0 +1,27 @@
+CORE043 — validação 18/12/2026
+Base íntegra: 170058 bytes; SHA-256 be021e7829813b3294bbb38ef8e214f0e0ab4e2432255c7c16fa9a19bf202764
+............................
+----------------------------------------------------------------------
+Ran 28 tests in 3.530s
+
+OK
+RH source inventory passed
+RH LOCK manifest policy passed: rh-isolated/src/main/AndroidManifest.xml
+Laboratório original: 9 testes Python passaram.
+28 testes tools: 21 anteriores + 7 novos; HTTP real somente com fixture loopback, sem modelo.
+LocalEngineTest.kt adicionado; testes Kotlin/Gradle não executados.
+Ambiente somente com Java 21 (sem Java 17 verificado, Gradle, Kotlin, SDK Android ou llama-server no PATH).
+Nenhuma compilação APK, instalação, chamada externa, geração real ou treinamento de pesos.
+Preservação: 202 arquivos da base, nenhum ausente; RH-isolated byte a byte intacto.
+Modificados:
+app/src/main/AndroidManifest.xml
+app/src/main/java/com/mahoraga/ai/nexus/KeyVault.kt
+app/src/main/java/com/mahoraga/ai/ui/ChatScreen.kt
+app/src/main/java/com/mahoraga/ai/ui/NexusScreen.kt
+Novos (mais este relatório):
+app/src/main/java/com/mahoraga/ai/nexus/LocalEngine.kt
+app/src/main/res/xml/network_security_config.xml
+app/src/test/java/com/mahoraga/ai/nexus/LocalEngineTest.kt
+docs/CORE043.md
+tools/local_engine.py
+tools/test_local_engine.py

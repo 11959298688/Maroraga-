@@ -1,0 +1,64 @@
+name: Android debug build
+on:
+  workflow_dispatch:
+  push:
+    branches: [core048-validacao]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
+      - run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: RH LOCK preflight
+        run: |
+          python -m unittest discover -s tools -p 'test_*.py'
+          python tools/check_rh_source.py rh-isolated
+          python tools/check_rh_manifest.py rh-isolated/src/main/AndroidManifest.xml
+      - run: gradle :app:assembleDebug :app:testDebugUnitTest :rh-isolated:assembleDebug :rh-isolated:testDebugUnitTest --stacktrace --no-daemon
+      - name: RH LOCK source and APK checks
+        run: |
+          python -m unittest discover -s tools -p 'test_*.py'
+          python tools/check_rh_manifest.py rh-isolated/src/main/AndroidManifest.xml
+          apk=rh-isolated/build/outputs/apk/debug/rh-isolated-debug.apk
+          apkanalyzer manifest print "$apk" > /tmp/rh-manifest.xml
+          python tools/check_rh_manifest.py /tmp/rh-manifest.xml
+          python tools/check_rh_apk.py "$apk"
+      - name: Verify debug APK signatures and record hashes
+        shell: bash
+        run: |
+          set -euo pipefail
+          signer="$ANDROID_HOME/build-tools/35.0.0/apksigner"
+          mkdir -p verification
+          for apk in app/build/outputs/apk/debug/*.apk rh-isolated/build/outputs/apk/debug/*.apk; do
+            test -f "$apk"
+            "$signer" verify --verbose --print-certs "$apk" | tee "verification/$(basename "$apk").signature.txt"
+          done
+          sha256sum app/build/outputs/apk/debug/*.apk rh-isolated/build/outputs/apk/debug/*.apk > verification/SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mahoraga-debug
+          path: |
+            app/build/outputs/apk/debug/*.apk
+            rh-isolated/build/outputs/apk/debug/*.apk
+            verification/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-reports
+          path: |
+            app/build/reports/tests/
+            rh-isolated/build/reports/tests/

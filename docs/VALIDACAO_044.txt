@@ -1,0 +1,24 @@
+CORE044 — validação 18/12/2026
+.........
+----------------------------------------------------------------------
+Ran 9 tests in 4.542s
+
+OK
+............................
+----------------------------------------------------------------------
+Ran 28 tests in 3.529s
+
+OK
+.........
+----------------------------------------------------------------------
+Ran 9 tests in 0.000s
+
+OK
+RH source inventory passed
+RH LOCK manifest policy passed: rh-isolated/src/main/AndroidManifest.xml
+3 testes Node em DOM simulado passaram (web pública sem API, autorização, bloqueio RH).
+Node --check app.js e sw.js: OK. Inicializador Linux + HTTP GET status e HTML na porta 8765: OK.
+Total: 46 testes Python + 3 testes Node. Fixtures, não inferência.
+Playwright/Chromium: tentativa falhou; executável do Chromium ausente. Renderização, instalação PWA, Windows e dispositivo Android não verificados.
+GitHub branch create 403; navegador mostrou repositório público e sessão desconectada. CI novo e Pages não executados.
+Preservação: todos os 209 arquivos CORE043 byte a byte idênticos. Nenhum APK, modelo ou custo externo.

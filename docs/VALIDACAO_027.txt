@@ -1,0 +1,21 @@
+.....................
+----------------------------------------------------------------------
+Ran 21 tests in 0.023s
+
+OK
+test_approval (test_lab.LabTests.test_approval) ... ok
+test_auth (test_lab.LabTests.test_auth) ... ok
+test_date (test_lab.LabTests.test_date) ... ok
+test_duplicate (test_lab.LabTests.test_duplicate) ... ok
+test_failure (test_lab.LabTests.test_failure) ... ok
+test_fields (test_lab.LabTests.test_fields) ... ok
+test_group (test_lab.LabTests.test_group) ... ok
+test_midnight (test_lab.LabTests.test_midnight) ... ok
+test_year (test_lab.LabTests.test_year) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.000s
+
+OK
+RH source inventory passed
+RH LOCK manifest policy passed: rh-isolated/src/main/AndroidManifest.xml

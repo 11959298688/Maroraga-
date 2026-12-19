@@ -1,0 +1,11 @@
+PASS virada de ano
+PASS data fora
+PASS duplicata segundos
+PASS duplicata tipo divergente
+PASS interface mudou
+PASS sem confirma??o
+PASS sem biometria
+PASS espelho ausente
+PASS espelho divergente
+PASS justificativa vazia
+10/10

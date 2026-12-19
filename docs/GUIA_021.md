@@ -1,0 +1,4 @@
+# MAHORAGA 0.21 — Alpha responsiva
+Abra a pasta extraída no Android Studio. JDK 17, SDK 35, Gradle 8.9. Se necessário: `gradle wrapper --gradle-version 8.9`. Windows: `gradlew.bat assembleDebug testDebugUnitTest`; Linux: `./gradlew assembleDebug testDebugUnitTest`. APK: app/build/outputs/apk/debug/app-debug.apk. Instale via Run ou adb install -r. Não há APK nesta entrega.
+Teste celular e tablet expandido (840 dp), navegação, microfone negado/autorizado, OCR, GPS, sensores, SOS simulado, overlay e revogação. Meça gfxinfo, System Trace e bateria. Não teste ponto real. RH LOCK é revisão simulada; testes JVM não validam biometria física.
+Pendências: configurações definitivas, redesign FIELD, painéis tablet com dados vivos, pesquisa real, lembretes da rotina e janela de descanso, métricas de desempenho, compilação Android. Chat local simulado. Nenhuma garantia de 60 fps ou privacidade absoluta.

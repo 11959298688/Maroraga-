@@ -1,0 +1,35 @@
+name: Mahoraga multiplatform tests
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'multiplatform/**'
+      - 'tools/**'
+      - 'training/**'
+      - 'app/src/main/java/com/mahoraga/ai/service/VoiceService.kt'
+      - '.github/workflows/android.yml'
+      - 'iniciar-*'
+      - '.github/workflows/multiplatform.yml'
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      matrix:
+        os: [ubuntu-24.04, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m unittest discover -s multiplatform -p 'test_*.py'
+      - run: python -m unittest discover -s tools -p 'test_*.py'
+      - run: python -m unittest discover -s training/original_lab_01 -p 'test_*.py'
+      - run: python -m unittest discover -s training/project_assistant -p 'test_*.py'
+      - run: node --check multiplatform/web/app.js
+      - run: node --check multiplatform/web/sw.js
+      - run: node --test multiplatform/test_web.cjs

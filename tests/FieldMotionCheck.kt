@@ -1,0 +1,2 @@
+import com.mahoraga.ai.field.*
+fun main(){val e=MotionEstimator();check(e.state==Motion.UNKNOWN);repeat(3){e.sample(2f)};check(e.state==Motion.WALKING);repeat(20){e.sample(0f)};check(e.state==Motion.STILL);e.step();check(e.state==Motion.WALKING);check(FieldVoicePolicy.reply("Mahoraga, bateria",Motion.WALKING,42)=="Bateria: 42%.");check(FieldVoicePolicy.reply("bateria",Motion.STILL,42).contains("senhor Lucas",true));check(FieldVoicePolicy.reply("registrar ponto",Motion.WALKING,42)=="Comando não reconhecido.");println("7/7 verificações aprovadas")}

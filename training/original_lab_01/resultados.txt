@@ -1,0 +1,14 @@
+test_approval (__main__.LabTests.test_approval) ... ok
+test_auth (__main__.LabTests.test_auth) ... ok
+test_date (__main__.LabTests.test_date) ... ok
+test_duplicate (__main__.LabTests.test_duplicate) ... ok
+test_failure (__main__.LabTests.test_failure) ... ok
+test_fields (__main__.LabTests.test_fields) ... ok
+test_group (__main__.LabTests.test_group) ... ok
+test_midnight (__main__.LabTests.test_midnight) ... ok
+test_year (__main__.LabTests.test_year) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.002s
+
+OK
