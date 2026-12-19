@@ -31,12 +31,60 @@ private val ciano=Color(0xFF00E5FF)
  listOf("arXiv" to "https://arxiv.org/","GitHub" to "https://github.com/","FGV IBRE" to "https://portalibre.fgv.br/").forEach{(n,url)->TextButton({runCatching{uri.openUri(url)}}){Text("↗ $n — portal de pesquisa")}}
 }
 @Composable fun RoutineScreen(){
- val ctx=LocalContext.current;val dao=remember{EvolutionDatabase.open(ctx).rotina()};val tasks by dao.todos().collectAsStateWithLifecycle(initialValue=emptyList());val scope=rememberCoroutineScope();var title by remember{mutableStateOf("")};var time by remember{mutableStateOf("08:30")};var error by remember{mutableStateOf("")};var sorted by remember{mutableStateOf(false)}
- Text("ROTINA DO SENHOR LUCAS",color=ouro);Text("${LocalDate.now()} • ${tasks.count{it.concluida}}/${tasks.size} CONCLUÍDO")
- OutlinedTextField(title,{title=it},label={Text("Nova atividade")});OutlinedTextField(time,{time=it},label={Text("Horário de hoje HH:mm")})
- Row{Button({val parsed=runCatching{LocalTime.parse(time)}.getOrNull();if(parsed==null){error="Horário inválido"}else{val item=Rotina(UUID.randomUUID().toString(),title.trim(),LocalDate.now().atTime(parsed).atZone(ZoneId.systemDefault()).toInstant().toEpochMilli());scope.launch{dao.salvar(item)};title="";error=""}},enabled=title.isNotBlank()){Text("+ Adicionar")};TextButton({sorted=true}){Text("Ordenar horários")}}
- Text(error);Text("Sem notificações automáticas nesta tela. Horários não são alterados automaticamente.")
- (if(sorted)tasks.sortedBy{it.horario}else tasks).forEach{task->GlassPanel(Modifier.fillMaxWidth()){Text(Instant.ofEpochMilli(task.horario).atZone(ZoneId.systemDefault()).format(DateTimeFormatter.ofPattern("dd/MM HH:mm")),color=ouro);Row(verticalAlignment=Alignment.CenterVertically){Checkbox(task.concluida,{v->scope.launch{dao.salvar(task.copy(concluida=v))}});Text(task.titulo,Modifier.weight(1f));TextButton({scope.launch{dao.excluir(task.id)}}){Text("Excluir")}}}}
+ val ctx=LocalContext.current
+ val dao=remember{EvolutionDatabase.open(ctx).rotina()}
+ val tasks by dao.todos().collectAsStateWithLifecycle(initialValue=emptyList())
+ val scope=rememberCoroutineScope()
+ var title by remember{mutableStateOf("")}
+ var date by remember{mutableStateOf(LocalDate.now())}
+ var time by remember{mutableStateOf(LocalTime.of(8,30))}
+ var adding by remember{mutableStateOf(false)}
+ var filter by remember{mutableStateOf("Todas")}
+ var deleteId by remember{mutableStateOf<String?>(null)}
+ val done=tasks.count{it.concluida}
+ val format=DateTimeFormatter.ofPattern("dd/MM/yyyy")
+ val timeFormat=DateTimeFormatter.ofPattern("HH:mm")
+ GlassPanel(Modifier.fillMaxWidth()){
+  Text("Minhas atividades",style=MaterialTheme.typography.titleMedium)
+  Text("$done de ${tasks.size} concluídas",color=ouro)
+  LinearProgressIndicator(progress={if(tasks.isEmpty())0f else done.toFloat()/tasks.size},modifier=Modifier.fillMaxWidth())
+  Button(onClick={title="";date=LocalDate.now();time=LocalTime.of(8,30);adding=true},modifier=Modifier.fillMaxWidth()){Text("+ Nova atividade")}
+ }
+ Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(6.dp)){
+  listOf("Todas","Pendentes","Concluídas").forEach{option->FilterChip(selected=filter==option,onClick={filter=option},label={Text(option)},modifier=Modifier.weight(1f))}
+ }
+ val shown=tasks.filter{when(filter){"Pendentes"->!it.concluida;"Concluídas"->it.concluida;else->true}}.sortedBy{it.horario}
+ if(shown.isEmpty())GlassPanel(Modifier.fillMaxWidth()){
+  Text(if(tasks.isEmpty())"Nenhuma atividade por enquanto" else "Nenhuma atividade nesta categoria",style=MaterialTheme.typography.titleSmall)
+  if(tasks.isEmpty())Text("Toque em Nova atividade para organizar o seu dia.",style=MaterialTheme.typography.bodySmall)
+ }
+ shown.groupBy{Instant.ofEpochMilli(it.horario).atZone(ZoneId.systemDefault()).toLocalDate()}.forEach{(day,items)->
+  Text(if(day==LocalDate.now())"Hoje • "+day.format(format) else day.format(format),style=MaterialTheme.typography.titleSmall,color=ouro)
+  items.forEach{task->
+   GlassPanel(Modifier.fillMaxWidth()){
+    Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically){
+     Checkbox(task.concluida,{v->scope.launch{dao.salvar(task.copy(concluida=v))}})
+     Column(Modifier.weight(1f)){
+      Text(task.titulo,style=MaterialTheme.typography.bodyLarge)
+      Text(Instant.ofEpochMilli(task.horario).atZone(ZoneId.systemDefault()).format(timeFormat),style=MaterialTheme.typography.labelMedium,color=ouro)
+     }
+     TextButton({deleteId=task.id}){Text("Excluir")}
+    }
+   }
+  }
+ }
+ Text("Agenda local • sem notificações automáticas.",style=MaterialTheme.typography.labelSmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
+ if(adding)AlertDialog(onDismissRequest={adding=false},title={Text("Nova atividade")},text={
+  Column(verticalArrangement=Arrangement.spacedBy(8.dp)){
+   OutlinedTextField(title,{title=it.take(200)},label={Text("O que precisa fazer?")},modifier=Modifier.fillMaxWidth())
+   OutlinedButton(onClick={android.app.DatePickerDialog(ctx,{_,year,month,day->date=LocalDate.of(year,month+1,day)},date.year,date.monthValue-1,date.dayOfMonth).show()},modifier=Modifier.fillMaxWidth()){Text("Data: "+date.format(format))}
+   OutlinedButton(onClick={android.app.TimePickerDialog(ctx,{_,hour,minute->time=LocalTime.of(hour,minute)},time.hour,time.minute,true).show()},modifier=Modifier.fillMaxWidth()){Text("Horário: "+time.format(timeFormat))}
+  }
+ },confirmButton={TextButton(enabled=title.isNotBlank(),onClick={
+  val item=Rotina(UUID.randomUUID().toString(),title.trim(),date.atTime(time).atZone(ZoneId.systemDefault()).toInstant().toEpochMilli())
+  scope.launch{dao.salvar(item)};adding=false;filter="Todas"
+ }){Text("Salvar")}},dismissButton={TextButton({adding=false}){Text("Cancelar")}})
+ deleteId?.let{id->AlertDialog(onDismissRequest={deleteId=null},title={Text("Excluir atividade?")},text={Text("Esta atividade será removida da agenda local.")},confirmButton={TextButton({scope.launch{dao.excluir(id)};deleteId=null}){Text("Excluir")}},dismissButton={TextButton({deleteId=null}){Text("Cancelar")}})}
 }
 @Composable fun EvolutionScreen(){
  val ctx=LocalContext.current;val db=remember{EvolutionDatabase.open(ctx)};val procedures by db.procedimentoAprendido().todos().collectAsStateWithLifecycle(initialValue=emptyList());val errors by db.logErroCorrecao().todos().collectAsStateWithLifecycle(initialValue=emptyList());val real=procedures.filter{!it.simulado};val rate=if(real.isEmpty())null else real.count{it.sucesso}.toFloat()/real.size
