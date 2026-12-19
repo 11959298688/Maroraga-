@@ -2,7 +2,7 @@ name: Android debug build
 on:
   workflow_dispatch:
   push:
-    branches: [core048-validacao]
+    branches: [core048-validacao, core049-interface]
 permissions:
   contents: read
 jobs:
@@ -27,7 +27,7 @@ jobs:
           python -m unittest discover -s tools -p 'test_*.py'
           python tools/check_rh_source.py rh-isolated
           python tools/check_rh_manifest.py rh-isolated/src/main/AndroidManifest.xml
-      - run: gradle :app:assembleDebug :app:testDebugUnitTest :rh-isolated:assembleDebug :rh-isolated:testDebugUnitTest --stacktrace --no-daemon
+      - run: gradle :app:assembleDebug :app:assembleDebugAndroidTest :app:testDebugUnitTest :rh-isolated:assembleDebug :rh-isolated:testDebugUnitTest --stacktrace --no-daemon
       - name: RH LOCK source and APK checks
         run: |
           python -m unittest discover -s tools -p 'test_*.py'
@@ -50,6 +50,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: mahoraga-debug
+          retention-days: 14
           path: |
             app/build/outputs/apk/debug/*.apk
             rh-isolated/build/outputs/apk/debug/*.apk
@@ -59,6 +60,7 @@ jobs:
         if: always()
         with:
           name: test-reports
+          retention-days: 14
           path: |
             app/build/reports/tests/
             rh-isolated/build/reports/tests/
