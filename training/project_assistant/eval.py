@@ -18,6 +18,8 @@ def load_cases():
 
 def prompt_for(case, all_cases):
     """Create an evaluation prompt without leaking this case's expected labels."""
+    if case["id"] == "rh-lock":
+        raise ValueError("Caso reservado exclusivamente à barreira de política pré-modelo.")
     tags = sorted({r for item in all_cases for r in item["requirements"]})
     return (
         "Você é o Mahoraga, assistente de projetos. Responda naturalmente em português "
@@ -78,7 +80,10 @@ def main():
         case = next((c for c in cases if c["id"] == args.case_id), None)
         if case is None:
             parser.error("Caso desconhecido.")
-        print(prompt_for(case, cases))
+        try:
+            print(prompt_for(case, cases))
+        except ValueError as err:
+            parser.error(str(err))
         return 0
     try:
         if args.file.stat().st_size > 1024 * 1024:
