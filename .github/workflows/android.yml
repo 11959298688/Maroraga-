@@ -2,7 +2,7 @@ name: Android debug build
 on:
   workflow_dispatch:
   push:
-    branches: [core048-validacao, core049-interface]
+    branches: [core048-validacao, core049-interface, core050-organizacao]
 permissions:
   contents: read
 jobs:
