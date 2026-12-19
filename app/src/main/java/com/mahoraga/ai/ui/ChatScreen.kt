@@ -19,6 +19,8 @@ import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -29,7 +31,7 @@ import com.mahoraga.ai.nexus.*
 import kotlinx.coroutines.*
 private val chatGold=Color(0xFFD4AF37)
 private val chatCyan=Color(0xFF00E5FF)
-@Composable fun ChatScreen(onBack:()->Unit,vm:ChatViewModel=viewModel()){
+@Composable fun ChatScreen(onBack:()->Unit,vm:ChatViewModel=viewModel(),onNexus:()->Unit={}){
  val ctx=LocalContext.current;val lifecycle=LocalLifecycleOwner.current.lifecycle
  val messages by vm.messages.collectAsStateWithLifecycle();val listening by VoiceService.listening.collectAsStateWithLifecycle();val result by VoiceService.chatResult.collectAsStateWithLifecycle();val status by VoiceService.status.collectAsStateWithLifecycle()
  var draft by remember{mutableStateOf("")};var error by remember{mutableStateOf("")};var requested by remember{mutableStateOf(false)}
@@ -45,16 +47,115 @@ private val chatCyan=Color(0xFF00E5FF)
  DisposableEffect(lifecycle){val observer=LifecycleEventObserver{_,event->if(event==Lifecycle.Event.ON_STOP){stop();speech.stop()}};lifecycle.addObserver(observer);onDispose{lifecycle.removeObserver(observer);stop()}}
  LaunchedEffect(result){result?.let{draft=it.phrase;review=false;cost=false;VoiceService.consumeChat()}}
  LaunchedEffect(messages.size,messages.lastOrNull()){if(messages.isNotEmpty())list.animateScrollToItem(messages.lastIndex)}
- Column(Modifier.fillMaxSize().background(Color(0xFF0A0C10)).systemBarsPadding().imePadding().padding(12.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
- Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically){TextButton(onClick={stop();onBack()}){Text("‹ Voltar")};Column(Modifier.weight(1f)){Text("MAHORAGA AI",color=chatGold);Text("SESSÃO DE DIÁLOGO",style=MaterialTheme.typography.labelSmall)};StatusBadge(if(job!=null) "CONSULTANDO" else "CHAT",chatCyan)}
- Row{TextButton(onClick={speech.stop();speechStatus="Leitura interrompida"}){Text("Parar leitura")};Text(speechStatus,style=MaterialTheme.typography.labelSmall)}
- Text(connection,style=MaterialTheme.typography.labelSmall,color=Color.LightGray)
- HorizontalDivider(color=chatGold.copy(alpha=.4f))
- LazyColumn(Modifier.weight(1f).fillMaxWidth(),state=list,verticalArrangement=Arrangement.spacedBy(12.dp)){items(messages){message->ChatBubble(message,onContext={if(job==null)selectedContext=message.text},onSpeak={stop();speechStatus=speech.read(message.text)})}}
- GlassPanel(Modifier.fillMaxWidth()){
- Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically){VoiceWaveComponent(listening,Modifier.weight(1f).height(38.dp));MahoragaWheel(if(listening)WheelState.LISTEN else WheelState.IDLE,Modifier.size(80.dp),animated=listening);VoiceWaveComponent(listening,Modifier.weight(1f).height(38.dp))}
- Text(if(listening)"ESCUTANDO... VOZ LOCAL" else "VOZ LOCAL • SOB DEMANDA",color=chatGold,modifier=Modifier.align(Alignment.CenterHorizontally))
- if(requested){Text(status,style=MaterialTheme.typography.labelSmall);TextButton(onClick={stop()}){Text("Encerrar voz")}}
+ var sendMode by remember{mutableStateOf(if(CoreSettings(ctx).model.isNotBlank()) "Online" else "Regras locais")}
+ var menu by remember{mutableStateOf(false)}
+ var contextEditor by remember{mutableStateOf(false)}
+ var onlineReview by remember{mutableStateOf<Pair<String,String>?>(null)}
+ val focusManager=androidx.compose.ui.platform.LocalFocusManager.current
+ fun sendOnline(text:String,prior:String){
+  val mode=ChatDispatch.decide(text,prior,review,cost)
+  val request=if(mode==ChatDispatch.Mode.ONLINE)CoreDialogue.prepare(text,review,cost,prior) else null
+  if(request==null){error=if(mode==ChatDispatch.Mode.BLOCKED) RhPrivacyGate.message else "Revise a mensagem e autorize o envio.";return}
+  val settings=CoreSettings(ctx)
+  val selectedProvider=settings.provider
+  val selectedModel=settings.model
+  if(selectedModel.isBlank()){error="Configure o modelo em NEXUS.";return}
+  stop();contextText="";draft="";review=false;cost=false;error="";connection="Consultando provedor autorizado…"
+  job=scope.launch{
+   try{
+    val provider=withContext(Dispatchers.IO){settings.adapter(KeyVault(ctx),selectedProvider,selectedModel)}
+    if(!withContext(Dispatchers.IO){provider.disponivel()}){connection="Sem chave ou configuração";vm.voice(text,connection)}
+    else{
+     val p=request.copy(reviewPermit=ReviewPermit.issue(request,selectedProvider,selectedModel,android.os.SystemClock::elapsedRealtime))
+     val response=provider.responder(p)
+     connection=if(response.simulada) "Resposta simulada/local" else "Resposta API: ${response.provedor}"
+     vm.voice(text,response.texto)
+    }
+   }catch(e:CancellationException){throw e}
+   catch(e:Exception){connection=ConnectionStatus.describe(e);vm.voice(text,connection)}
+   finally{job=null}
+  }
+ }
+ fun send(){
+  if(job!=null||draft.isBlank())return
+  focusManager.clearFocus()
+  stop()
+  if(RhPrivacyGate.blocked(draft)||RhPrivacyGate.blocked(contextText)){error=RhPrivacyGate.message;return}
+  when(sendMode){
+   "Online" -> {review=false;cost=false;onlineReview=Pair(draft,contextText)}
+   "Motor local" -> localReview=Pair(draft,contextText)
+   else -> {
+    if(ChatDispatch.decide(draft,contextText,false,false)!=ChatDispatch.Mode.LOCAL){error="Pedido bloqueado ou inválido";return}
+    vm.send(draft);draft="";contextText="";error="";connection="Offline — regras locais"
+   }
+  }
+ }
+ Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).systemBarsPadding().imePadding().padding(horizontal=12.dp,vertical=6.dp),verticalArrangement=Arrangement.spacedBy(6.dp)){
+  Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically){
+   TextButton(onClick={stop();onBack()}){Text("‹ Início")}
+   MahoragaWheel(if(listening)WheelState.LISTEN else if(job!=null)WheelState.THINK else WheelState.IDLE,Modifier.size(44.dp),animated=listening||job!=null)
+   Column(Modifier.weight(1f).padding(start=8.dp)){
+    Text("Mahoraga",style=MaterialTheme.typography.titleLarge,color=chatGold)
+    Text(connection,style=MaterialTheme.typography.labelSmall,color=MaterialTheme.colorScheme.onSurfaceVariant,maxLines=2)
+   }
+   Box{
+    TextButton(onClick={menu=true}){Text("⋮",style=MaterialTheme.typography.headlineSmall)}
+    DropdownMenu(expanded=menu,onDismissRequest={menu=false}){
+     DropdownMenuItem(text={Text("Configurar inteligência")},onClick={menu=false;stop();onNexus()},enabled=job==null)
+     DropdownMenuItem(text={Text("Contexto opcional")},onClick={menu=false;contextEditor=true},enabled=job==null)
+     DropdownMenuItem(text={Text("Pesquisar no navegador")},onClick={menu=false;browserQuery=draft},enabled=job==null&&draft.isNotBlank())
+     DropdownMenuItem(text={Text("Parar leitura")},onClick={menu=false;speech.stop();speechStatus="Leitura interrompida"})
+    }
+   }
+  }
+  Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(5.dp)){
+   var modes by remember{mutableStateOf(false)}
+   Box{
+    OutlinedButton(onClick={modes=true},enabled=job==null){Text(sendMode+" ▾")}
+    DropdownMenu(expanded=modes,onDismissRequest={modes=false}){
+     listOf("Regras locais","Online","Motor local").forEach{mode->DropdownMenuItem(text={Text(mode)},onClick={sendMode=mode;modes=false;review=false;cost=false;error=""})}
+    }
+   }
+   if(contextText.isNotBlank()) TextButton(onClick={contextEditor=true},enabled=job==null){Text("Contexto")}
+   if(job!=null){Spacer(Modifier.weight(1f));TextButton(onClick={job?.cancel();connection=if(localActive) "Consulta local cancelada; o serviço pode continuar" else "Cancelado; envio iniciado pode ter custo"}){Text("Cancelar")}}
+  }
+  HorizontalDivider(color=MaterialTheme.colorScheme.outlineVariant)
+  LazyColumn(Modifier.weight(1f).fillMaxWidth(),state=list,verticalArrangement=Arrangement.spacedBy(10.dp),contentPadding=PaddingValues(vertical=4.dp)){
+   items(messages){message->ChatBubble(message,onContext={if(job==null)selectedContext=message.text},onSpeak={stop();speechStatus=speech.read(message.text)})}
+  }
+  if(job!=null) LinearProgressIndicator(Modifier.fillMaxWidth())
+  if(requested||listening) Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically){
+   VoiceWaveComponent(listening,Modifier.width(56.dp).height(22.dp))
+   Text(if(listening)"Escutando localmente…" else status,Modifier.weight(1f),style=MaterialTheme.typography.bodySmall)
+   TextButton(onClick={stop()}){Text("Parar")}
+  }
+  if(speechStatus.isNotBlank())Text(speechStatus,style=MaterialTheme.typography.labelSmall)
+  if(error.isNotBlank())Text(error,color=MaterialTheme.colorScheme.error,style=MaterialTheme.typography.bodySmall)
+  Surface(color=MaterialTheme.colorScheme.surface,shape=RoundedCornerShape(20.dp)){
+   Row(Modifier.fillMaxWidth().padding(6.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(4.dp)){
+    TextButton(onClick={if(listening||requested)stop() else if(ctx.checkSelfPermission(Manifest.permission.RECORD_AUDIO)==PackageManager.PERMISSION_GRANTED)start() else permission.launch(Manifest.permission.RECORD_AUDIO)},enabled=job==null){Text(if(listening||requested)"Parar" else "Mic")}
+    OutlinedTextField(draft,{draft=it.take(4000);review=false;cost=false},Modifier.weight(1f).focusRequester(focus),enabled=job==null,placeholder={Text("Mensagem")},maxLines=4)
+    FilledIconButton(onClick={send()},enabled=draft.isNotBlank()&&job==null){Text("➤",modifier=Modifier.semantics{contentDescription="Enviar mensagem"})}
+   }
+  }
+ }
+ if(contextEditor) AlertDialog(onDismissRequest={contextEditor=false},title={Text("Contexto opcional")},text={
+  Column(Modifier.verticalScroll(rememberScrollState())){
+   Text("Adicione apenas informações públicas. Nenhum histórico é compartilhado automaticamente.")
+   OutlinedTextField(contextText,{contextText=it.take(2000);review=false;cost=false},Modifier.fillMaxWidth(),label={Text("Contexto público")},maxLines=5)
+   TextButton(onClick={contextText="";review=false;cost=false}){Text("Limpar contexto")}
+  }
+ },confirmButton={TextButton(onClick={contextEditor=false}){Text("Concluir")}})
+ onlineReview?.let{candidate->
+  AlertDialog(onDismissRequest={onlineReview=null;review=false;cost=false},title={Text("Enviar à IA online?")},text={
+   Column(Modifier.heightIn(max=320.dp).verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(6.dp)){
+    Text("Provedor: "+CoreSettings(ctx).provider)
+    Text(candidate.first)
+    if(candidate.second.isNotBlank())Text("Contexto: "+candidate.second)
+    Row(verticalAlignment=Alignment.CenterVertically){Checkbox(review,{review=it});Text("Confirmo que o texto é público, sem dados pessoais ou RH.")}
+    Row(verticalAlignment=Alignment.CenterVertically){Checkbox(cost,{cost=it});Text("Autorizo eventual cobrança desta consulta.")}
+   }
+  },confirmButton={TextButton(enabled=review&&cost,onClick={onlineReview=null;sendOnline(candidate.first,candidate.second);review=false;cost=false}){Text("Enviar")}},dismissButton={TextButton(onClick={onlineReview=null;review=false;cost=false}){Text("Cancelar")}})
  }
  selectedContext?.let { candidate -> AlertDialog(onDismissRequest={selectedContext=null},title={Text("Revisar mensagem pública")},text={Column(Modifier.heightIn(max=240.dp).verticalScroll(rememberScrollState())){Text(candidate);Text("Adicionar apenas se não contiver dados pessoais ou RH. O envio exige nova autorização.")}},confirmButton={TextButton(onClick={val next=DialogueHistory.append(contextText,candidate,true);if(next==null)error="Contexto bloqueado ou acima do limite" else {contextText=next;review=false;cost=false;error=""};selectedContext=null}){Text("Adicionar")}},dismissButton={TextButton(onClick={selectedContext=null}){Text("Cancelar")}}) }
  browserQuery?.let { query -> AlertDialog(onDismissRequest={browserQuery=null},title={Text("Abrir Google no navegador")},text={Text("Consulta: $query\n\nConfirme que contém apenas informação pública. O navegador receberá somente esta consulta; o Mahoraga não lerá os resultados.")},confirmButton={TextButton(onClick={val url=BrowserSearch.prepare(query,true);browserQuery=null;if(url==null)error="Consulta bloqueada ou inválida" else {try{ctx.startActivity(Intent(Intent.ACTION_VIEW,android.net.Uri.parse(url)).addCategory(Intent.CATEGORY_BROWSABLE));error="Consulta encaminhada ao navegador; resultados não lidos."}catch(e:Exception){error="Não foi possível abrir o navegador."}}}){Text("Confirmar abertura")}},dismissButton={TextButton(onClick={browserQuery=null}){Text("Cancelar")}}) }
@@ -76,17 +177,29 @@ private val chatCyan=Color(0xFF00E5FF)
    }
   }){Text("Autorizar consulta")}},dismissButton={TextButton(onClick={localReview=null}){Text("Cancelar")}})
  }
- TextButton(onClick={localReview=Pair(draft,contextText)},enabled=job==null&&draft.isNotBlank()){Text("Enviar ao motor local")}
- TextButton(onClick={browserQuery=draft},enabled=job==null&&draft.isNotBlank()){Text("Pesquisar texto no Google (navegador)")}
- TextButton(onClick={contextText="";review=false;cost=false},enabled=job==null&&contextText.isNotEmpty()){Text("Limpar contexto")}
- OutlinedTextField(contextText,{contextText=it.take(2000);review=false;cost=false},Modifier.fillMaxWidth(),enabled=job==null,label={Text("Contexto público opcional (revise antes de enviar)")},maxLines=2)
- Row{Checkbox(review,{review=it},enabled=job==null);Text("Texto público revisado, autorizo envio")};Row{Checkbox(cost,{cost=it},enabled=job==null);Text("Autorizo possível cobrança desta consulta")};if(job!=null)TextButton(onClick={job?.cancel();connection=if(localActive) "Consulta local cancelada; o serviço pode continuar processando" else "Cancelado; envio já iniciado pode ter custo"}){Text("Cancelar")}
- if(error.isNotBlank())Text(error,color=MaterialTheme.colorScheme.error)
- Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically){
- TextButton(onClick={if(listening||requested)stop() else if(ctx.checkSelfPermission(Manifest.permission.RECORD_AUDIO)==PackageManager.PERMISSION_GRANTED)start() else permission.launch(Manifest.permission.RECORD_AUDIO)},enabled=job==null){Text(if(listening)"Parar" else "Mic")}
- OutlinedTextField(draft,{draft=it.take(4000);review=false;cost=false},Modifier.weight(1f).focusRequester(focus),enabled=job==null,placeholder={Text("Fale ou digite...")},maxLines=3)
- TextButton(onClick={focus.requestFocus()}){Text("⌨")};TextButton(onClick={val text=draft;val mode=ChatDispatch.decide(text,contextText,review,cost);val request=if(mode==ChatDispatch.Mode.ONLINE)CoreDialogue.prepare(text,review,cost,contextText) else null;if(mode==ChatDispatch.Mode.BLOCKED){error=RhPrivacyGate.message;review=false;cost=false}else if(mode==ChatDispatch.Mode.LOCAL){contextText="";draft="";error="";vm.send(text);connection="Offline — regras locais"}else if(request==null){error="Consulta não enviada. Revise o texto e as duas autorizações."}else{contextText="";draft="";review=false;cost=false;error="";connection="Consultando provedor autorizado…";job=scope.launch{try{val settings=CoreSettings(ctx);val selectedProvider=settings.provider;val selectedModel=settings.model;val provider=withContext(Dispatchers.IO){if(selectedModel.isBlank()) null else settings.adapter(KeyVault(ctx),selectedProvider,selectedModel)};if(provider==null || !withContext(Dispatchers.IO){provider.disponivel()}){connection="Sem chave ou configuração";vm.voice(text,connection)}else{val p=request.copy(reviewPermit=ReviewPermit.issue(request,selectedProvider,selectedModel,android.os.SystemClock::elapsedRealtime));val response=provider.responder(p);connection=if(response.simulada) "Resposta simulada/local" else "Resposta API: ${response.provedor}";vm.voice(text,response.texto)}}catch(e:CancellationException){throw e}catch(e:Exception){connection=ConnectionStatus.describe(e);vm.voice(text,connection)}finally{job=null}}}},enabled=draft.isNotBlank()&&job==null){Text("➤",color=chatGold)}
- }
+
+}
+@Composable private fun ChatBubble(message:ChatMessage,onContext:()->Unit,onSpeak:()->Unit){
+ val uri=LocalUriHandler.current
+ var linkError by remember{mutableStateOf(false)}
+ var actions by remember{mutableStateOf(false)}
+ Row(Modifier.fillMaxWidth(),horizontalArrangement=if(message.user)Arrangement.End else Arrangement.Start){
+  Surface(modifier=Modifier.widthIn(max=480.dp).fillMaxWidth(.9f),shape=RoundedCornerShape(18.dp),color=if(message.user)MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surface){
+   Column(Modifier.padding(horizontal=14.dp,vertical=10.dp)){
+    Text(if(message.user)"Você" else "Mahoraga",style=MaterialTheme.typography.labelSmall,color=MaterialTheme.colorScheme.primary)
+    Text(message.text,style=MaterialTheme.typography.bodyLarge)
+    Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.End){
+     Box{
+      TextButton(onClick={actions=true}){Text("Opções")}
+      DropdownMenu(actions,{actions=false}){
+       if(!message.user)DropdownMenuItem(text={Text("Ouvir resposta")},onClick={actions=false;onSpeak()})
+       DropdownMenuItem(text={Text("Revisar para contexto")},onClick={actions=false;onContext()})
+      }
+     }
+    }
+    message.sources.filter{ChatPolicy.sourceAllowed(it.url)}.forEach{source->TextButton(onClick={runCatching{uri.openUri(source.url)}.onFailure{linkError=true}}){Text(source.label,color=chatCyan)}}
+    if(linkError)Text("Não foi possível abrir a fonte.")
+   }
+  }
  }
 }
-@Composable private fun ChatBubble(message:ChatMessage,onContext:()->Unit,onSpeak:()->Unit){val uri=LocalUriHandler.current;var linkError by remember{mutableStateOf(false)};Row(Modifier.fillMaxWidth(),horizontalArrangement=if(message.user)Arrangement.End else Arrangement.Start){Column(Modifier.fillMaxWidth(.88f).background(Color(0xFF18232C).copy(alpha=.85f),RoundedCornerShape(14.dp)).border(1.dp,Brush.linearGradient(listOf(chatGold.copy(alpha=.6f),if(message.user)Color.Gray else chatCyan.copy(alpha=.65f))),RoundedCornerShape(14.dp)).padding(12.dp)){Text(message.text);if(!message.user)TextButton(onClick=onSpeak){Text("Ouvir resposta")};TextButton(onClick=onContext){Text("Revisar para contexto")};message.sources.filter{ChatPolicy.sourceAllowed(it.url)}.forEach{source->TextButton(onClick={runCatching{uri.openUri(source.url)}.onFailure{linkError=true}}){Text(source.label,color=chatCyan)}};if(linkError)Text("Não foi possível abrir a fonte.")}}}
