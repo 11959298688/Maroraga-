@@ -46,7 +46,7 @@ jobs:
             test -f "$apk"
             "$signer" verify --verbose --print-certs "$apk" | tee "verification/$(basename "$apk").signature.txt"
           done
-          sha256sum app/build/outputs/apk/debug/*.apk rh-isolated/build/outputs/apk/debug/*.apk > verification/SHA256SUMS.txt
+          sha256sum app/build/outputs/apk/debug/*.apk rh-isolated/build/outputs/apk/debug/*.apk | tee verification/SHA256SUMS.txt
       - uses: actions/upload-artifact@v4
         with:
           name: mahoraga-debug
