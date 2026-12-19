@@ -26,7 +26,7 @@ private val panel=Color(0xFF18232C)
     Text("MAHORAGA AI",color=gold,fontSize=21.sp,fontWeight=FontWeight.Bold,modifier=Modifier.weight(1f))
     TextButton(onClick={onOpen("Configurações")}){Text("Ajustes")}
    }
-   HorizontalDivider(color=gold.copy(alpha=.45f))
+   HorizontalDivider(color=MaterialTheme.colorScheme.outlineVariant)
    if(wide){Row(horizontalArrangement=Arrangement.spacedBy(20.dp)){
     if(!externalNavigation) Column(Modifier.width(160.dp)){SacredNavigation(onOpen)}
     Column(Modifier.weight(1f)){SacredCore(state,onOpen)}
@@ -39,24 +39,25 @@ private val panel=Color(0xFF18232C)
 }
 @Composable private fun SacredCore(state:WheelState,onOpen:(String)->Unit){
  GlassPanel(Modifier.fillMaxWidth()){
-  Column(Modifier.fillMaxWidth().padding(6.dp),horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.spacedBy(8.dp)){
-   Text("Olá, senhor Lucas",color=gold,fontSize=24.sp,fontWeight=FontWeight.SemiBold,textAlign=TextAlign.Center)
-   Text("Assistente pessoal",color=MaterialTheme.colorScheme.onSurfaceVariant,fontSize=13.sp)
-   MahoragaWheel(state,Modifier.widthIn(max=138.dp).fillMaxWidth().aspectRatio(1f),onAdapted={if(WheelBus.state.value==WheelState.ADAPT) WheelBus.update(WheelState.IDLE)})
-   Text("Visual: "+state.label,color=MaterialTheme.colorScheme.onSurfaceVariant,fontSize=12.sp)
-   
-   Button(onClick={onOpen("Chat")},modifier=Modifier.fillMaxWidth()){NavGlyph("Chat",MaterialTheme.colorScheme.onPrimary);Spacer(Modifier.width(8.dp));Text("Conversar com Mahoraga")}
-   OutlinedButton(onClick={onOpen("NEXUS")},modifier=Modifier.fillMaxWidth()){Text("Configurar inteligência")}
+  Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(12.dp)){
+   Column(Modifier.weight(1f),verticalArrangement=Arrangement.spacedBy(5.dp)){
+    Text("Olá, senhor Lucas",color=gold,fontSize=22.sp,fontWeight=FontWeight.SemiBold)
+    Text("Como posso ajudar?",style=MaterialTheme.typography.bodyMedium)
+    Text("Roda: "+state.label,style=MaterialTheme.typography.labelSmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
+   }
+   MahoragaWheel(state,Modifier.size(80.dp),onAdapted={if(WheelBus.state.value==WheelState.ADAPT) WheelBus.update(WheelState.IDLE)})
   }
+  Button(onClick={onOpen("Chat")},modifier=Modifier.fillMaxWidth()){NavGlyph("Chat",MaterialTheme.colorScheme.onPrimary);Spacer(Modifier.width(8.dp));Text("Conversar com Mahoraga")}
+  TextButton(onClick={onOpen("NEXUS")},modifier=Modifier.fillMaxWidth()){Text("Configurar inteligência")}
  }
 }
 @Composable private fun SacredCards(onOpen:(String)->Unit){
- Column(verticalArrangement=Arrangement.spacedBy(10.dp)){
-  Text("Ferramentas",style=MaterialTheme.typography.titleMedium,color=MaterialTheme.colorScheme.onSurface)
-  listOf("Rotina" to "Atividades", "Pesquisa" to "Fontes").let{pair->
-   Row(Modifier.height(IntrinsicSize.Min),horizontalArrangement=Arrangement.spacedBy(10.dp)){pair.forEach{(name,desc)->MahoragaCard(name,desc,Modifier.weight(1f).fillMaxHeight()){onOpen(name)}}}
+ Column(verticalArrangement=Arrangement.spacedBy(8.dp)){
+  Text("Acesso rápido",style=MaterialTheme.typography.titleMedium)
+  listOf(listOf("Rotina" to "Atividades","Pesquisa" to "Fontes"),listOf("FIELD" to "GPS e segurança","Discreto" to "Ocultar conteúdo")).forEach{pair->
+   Row(Modifier.height(IntrinsicSize.Min),horizontalArrangement=Arrangement.spacedBy(8.dp)){pair.forEach{(name,desc)->MahoragaCard(displayPage(name),desc,Modifier.weight(1f).fillMaxHeight()){onOpen(name)}}}
   }
-  MahoragaCard("Todas as ferramentas","Trabalho, estudos, criação, segurança e ajustes",Modifier.fillMaxWidth()){onOpen("Ferramentas")}
+  OutlinedButton(onClick={onOpen("Ferramentas")},modifier=Modifier.fillMaxWidth()){Text("Todas as ferramentas")}
  }
 }
 @Composable private fun MahoragaCard(name:String,desc:String,modifier:Modifier,onClick:()->Unit){
