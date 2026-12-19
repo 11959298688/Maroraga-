@@ -2,6 +2,7 @@ package com.mahoraga.ai.ui
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -84,7 +85,7 @@ internal fun displayPage(name:String) = when(name) {
        label={Text(name)},alwaysShowLabel=true)
      }
      NavigationBarItem(selected=page=="Ferramentas"||page in extraDestinations,onClick={onOpen("Ferramentas")},
-      icon={NavGlyph("Mais",if(page=="Ferramentas"||page in extraDestinations) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant)},label={Text("Mais")})
+      icon={NavGlyph("Mais",if(page=="Ferramentas"||page in extraDestinations) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant)},label={Text("Menu")})
     }
    }
   }
@@ -92,24 +93,34 @@ internal fun displayPage(name:String) = when(name) {
 }
 
 @Composable fun ToolsScreen(onOpen:(String)->Unit){
+ var query by remember{mutableStateOf("")}
+ var category by remember{mutableStateOf("Todos")}
  val groups=listOf(
-  "Dia a dia" to listOf("Rotina" to "Atividades e horários","Trabalho" to "Organização profissional (em preparação)","Estudos" to "Cursos e aprendizagem (em preparação)"),
-  "Projetos e conhecimento" to listOf("Pesquisa" to "Consulta e fontes","Estúdio Criativo" to "Imagens e projetos (em preparação)","Evolução" to "Histórico de procedimentos"),
-  "Assistente e dispositivo" to listOf("NEXUS" to "Configurar inteligência","FIELD" to "Sensores e localização","Discreto" to "Tela discreta","GUARDIAN" to "Diagnóstico e segurança"),
-  "Configuração" to listOf("Configurações" to "Preferências e permissões","Lab" to "Testes técnicos")
+  "Dia a dia" to listOf("Rotina" to "Atividades e horários","Trabalho" to "Em preparação","Estudos" to "Em preparação"),
+  "Projetos" to listOf("Pesquisa" to "Consulta e fontes","Estúdio Criativo" to "Em preparação","Evolução" to "Procedimentos registrados"),
+  "Assistente" to listOf("NEXUS" to "Inteligência","FIELD" to "Sensores e localização","Discreto" to "Ocultar conteúdo","GUARDIAN" to "Diagnóstico e segurança"),
+  "Ajustes" to listOf("Configurações" to "Preferências e permissões","Lab" to "Testes técnicos")
  )
- groups.forEach{(label,items)->
-  Text(label,style=MaterialTheme.typography.titleMedium,color=MaterialTheme.colorScheme.primary)
+ OutlinedTextField(query,{query=it},Modifier.fillMaxWidth(),placeholder={Text("Buscar ferramenta")},singleLine=true,trailingIcon={if(query.isNotBlank())TextButton({query=""}){Text("Limpar")}})
+ Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),horizontalArrangement=Arrangement.spacedBy(6.dp)){
+  (listOf("Todos")+groups.map{it.first}).forEach{label->FilterChip(selected=category==label,onClick={category=label},label={Text(label)})}
+ }
+ val filtered=groups.filter{category=="Todos"||category==it.first}.map{(label,items)->label to items.filter{(name,desc)->(displayPage(name)+" "+desc).contains(query.trim(),ignoreCase=true)}}.filter{it.second.isNotEmpty()}
+ if(filtered.isEmpty())Text("Nenhuma ferramenta encontrada.",style=MaterialTheme.typography.bodyMedium)
+ filtered.forEach{(label,items)->
+  Text(label,style=MaterialTheme.typography.titleSmall,color=MaterialTheme.colorScheme.primary)
   Surface(shape=MaterialTheme.shapes.medium,color=MaterialTheme.colorScheme.surface){
    Column{
     items.forEachIndexed{index,(name,description)->
      if(index>0)HorizontalDivider(color=MaterialTheme.colorScheme.outlineVariant)
-     androidx.compose.material3.ListItem(
-      headlineContent={Text(displayPage(name))},
-      supportingContent={Text(description)},
-      trailingContent={Text("›",color=MaterialTheme.colorScheme.primary)},
-      modifier=Modifier.fillMaxWidth().clickable{onOpen(name)}
-     )
+     Row(Modifier.fillMaxWidth().heightIn(min=52.dp).clickable{onOpen(name)}.padding(horizontal=12.dp,vertical=8.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(10.dp)){
+      NavGlyph(name,MaterialTheme.colorScheme.primary,Modifier.size(21.dp))
+      Column(Modifier.weight(1f)){
+       Text(displayPage(name),style=MaterialTheme.typography.bodyMedium)
+       Text(description,style=MaterialTheme.typography.labelSmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
+      }
+      Text("›",color=MaterialTheme.colorScheme.primary)
+     }
     }
    }
   }
