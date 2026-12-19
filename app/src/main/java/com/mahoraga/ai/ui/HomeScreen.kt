@@ -42,9 +42,9 @@ private val panel=Color(0xFF18232C)
   Column(Modifier.fillMaxWidth().padding(6.dp),horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.spacedBy(8.dp)){
    Text("Olá, senhor Lucas",color=gold,fontSize=24.sp,fontWeight=FontWeight.SemiBold,textAlign=TextAlign.Center)
    Text("Assistente pessoal",color=MaterialTheme.colorScheme.onSurfaceVariant,fontSize=13.sp)
-   MahoragaWheel(state,Modifier.widthIn(max=230.dp).fillMaxWidth().aspectRatio(1f),onAdapted={if(WheelBus.state.value==WheelState.ADAPT) WheelBus.update(WheelState.IDLE)})
+   MahoragaWheel(state,Modifier.widthIn(max=138.dp).fillMaxWidth().aspectRatio(1f),onAdapted={if(WheelBus.state.value==WheelState.ADAPT) WheelBus.update(WheelState.IDLE)})
    Text("Visual: "+state.label,color=MaterialTheme.colorScheme.onSurfaceVariant,fontSize=12.sp)
-   Text("A conexão com a IA deve ser verificada no NEXUS.",textAlign=TextAlign.Center,style=MaterialTheme.typography.bodySmall)
+   
    Button(onClick={onOpen("Chat")},modifier=Modifier.fillMaxWidth()){NavGlyph("Chat",MaterialTheme.colorScheme.onPrimary);Spacer(Modifier.width(8.dp));Text("Conversar com Mahoraga")}
    OutlinedButton(onClick={onOpen("NEXUS")},modifier=Modifier.fillMaxWidth()){Text("Configurar inteligência")}
   }
@@ -53,10 +53,10 @@ private val panel=Color(0xFF18232C)
 @Composable private fun SacredCards(onOpen:(String)->Unit){
  Column(verticalArrangement=Arrangement.spacedBy(10.dp)){
   Text("Ferramentas",style=MaterialTheme.typography.titleMedium,color=MaterialTheme.colorScheme.onSurface)
-  homeModules.take(4).chunked(2).forEach { pair -> Row(horizontalArrangement=Arrangement.spacedBy(10.dp)){pair.forEach{(name,desc)-> MahoragaCard(name,desc,Modifier.weight(1f)){onOpen(name)}}} }
-  MahoragaCard("Estúdio Criativo","Imagens e projetos",Modifier.fillMaxWidth()){onOpen("Estúdio Criativo")}
-  MahoragaCard("Modo Passeio","GPS • OCR • SOS • agenda",Modifier.fillMaxWidth()){onOpen("FIELD")}
-  MahoragaCard("Guardian","Diagnóstico e segurança",Modifier.fillMaxWidth()){onOpen("GUARDIAN")}
+  listOf("Rotina" to "Atividades", "Pesquisa" to "Fontes").let{pair->
+   Row(Modifier.height(IntrinsicSize.Min),horizontalArrangement=Arrangement.spacedBy(10.dp)){pair.forEach{(name,desc)->MahoragaCard(name,desc,Modifier.weight(1f).fillMaxHeight()){onOpen(name)}}}
+  }
+  MahoragaCard("Todas as ferramentas","Trabalho, estudos, criação, segurança e ajustes",Modifier.fillMaxWidth()){onOpen("Ferramentas")}
  }
 }
 @Composable private fun MahoragaCard(name:String,desc:String,modifier:Modifier,onClick:()->Unit){
