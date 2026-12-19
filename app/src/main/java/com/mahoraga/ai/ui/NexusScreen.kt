@@ -19,19 +19,38 @@ import kotlinx.coroutines.withContext
  var localStatus by remember{mutableStateOf("")}
  var localExpanded by remember{mutableStateOf(false)}
  var testExpanded by remember{mutableStateOf(false)}
+ var providerExpanded by remember{mutableStateOf(false)}
+ var providerMenu by remember{mutableStateOf(false)}
+ var savedProvider by remember{mutableStateOf(settings.provider)}
+ var savedModel by remember{mutableStateOf(settings.model)}
  GlassPanel(Modifier.fillMaxWidth()){
-  Text("Central de inteligência",style=MaterialTheme.typography.titleLarge,color=MaterialTheme.colorScheme.primary)
-  Text("Configure um provedor. A interface não confirma conexão até receber uma resposta real.")
+  Text("Central de inteligência",style=MaterialTheme.typography.titleMedium)
+  Text(if(savedModel.isBlank())"Regras locais • IA online não configurada" else "$savedProvider • modelo salvo",color=MaterialTheme.colorScheme.primary)
+  Text(if(savedModel.isBlank())"O chat funciona com regras básicas. Configure um serviço para obter respostas de IA." else "$savedModel • conexão não verificada",style=MaterialTheme.typography.bodySmall)
+  Text("Nenhuma consulta ou cobrança automática.",style=MaterialTheme.typography.labelSmall)
  }
  GlassPanel(Modifier.fillMaxWidth()){
- Text("Provedor online",style=MaterialTheme.typography.titleMedium,color=MaterialTheme.colorScheme.primary)
- Text("Escolha um serviço e configure seu modelo e chave. Salvar não comprova conexão. Nenhuma API é chamada automaticamente.",style=MaterialTheme.typography.bodySmall)
- listOf("Gemini","ChatGPT","Claude","DeepSeek","Grok").chunked(2).forEach{pair->Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(8.dp)){pair.forEach{n->FilterChip(selected=n==provider,onClick={if(n!=provider){provider=n;key="";model="";remote=false;paid=false;result=""}},enabled=!busy,label={Text(n)},modifier=Modifier.weight(1f))};if(pair.size==1)Spacer(Modifier.weight(1f))}}
- OutlinedTextField(model,{model=it;remote=false;paid=false},label={Text("ID oficial do modelo")},modifier=Modifier.fillMaxWidth(),enabled=!busy)
- Button(onClick={settings.save(provider,model);result="Configuração salva para o chat"},enabled=!busy&&model.isNotBlank()){Text("Salvar modelo para o chat")}
+  Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically){
+   Column(Modifier.weight(1f)){
+    Text("Provedor online",style=MaterialTheme.typography.titleMedium)
+    Text(if(savedModel.isBlank())"Não configurado" else savedProvider,style=MaterialTheme.typography.bodySmall)
+   }
+   TextButton(onClick={providerExpanded=!providerExpanded},enabled=!busy){Text(if(providerExpanded)"Fechar" else "Configurar")}
+  }
+  if(providerExpanded){
+  Text("Escolha o serviço que você já possui. Salvar não comprova conexão.",style=MaterialTheme.typography.bodySmall)
+  Box(Modifier.fillMaxWidth()){
+   OutlinedButton(onClick={providerMenu=true},enabled=!busy,modifier=Modifier.fillMaxWidth()){Text("$provider ▾")}
+   DropdownMenu(providerMenu,{providerMenu=false}){
+    listOf("Gemini","ChatGPT","Claude","DeepSeek","Grok").forEach{n->DropdownMenuItem(text={Text(n)},onClick={providerMenu=false;if(n!=provider){provider=n;key="";model=if(n==savedProvider)savedModel else "";remote=false;paid=false;result=""}})}
+   }
+  }
+ OutlinedTextField(model,{model=it;remote=false;paid=false},label={Text("Nome técnico do modelo")},supportingText={Text("Use o ID informado pelo seu provedor.")},singleLine=true,modifier=Modifier.fillMaxWidth(),enabled=!busy)
+ Button(onClick={settings.save(provider,model);savedProvider=provider;savedModel=model;result="Configuração salva para o chat; conexão não verificada"},enabled=!busy&&model.isNotBlank()){Text("Salvar modelo para o chat")}
  OutlinedTextField(key,{key=it},label={Text("Chave API")},modifier=Modifier.fillMaxWidth(),visualTransformation=PasswordVisualTransformation(),enabled=!busy)
  Button(onClick={val n=provider;val k=key;key="";scope.launch{result=withContext(Dispatchers.IO){runCatching{vault.save(n,k);"Chave salva"}.getOrDefault("Falha ao salvar chave")}}},enabled=!busy&&key.isNotBlank()){Text("Salvar chave")}
  TextButton(onClick={val n=provider;scope.launch{result=withContext(Dispatchers.IO){runCatching{vault.remove(n);"Chave removida"}.getOrDefault("Falha ao remover")}}},enabled=!busy){Text("Remover chave")}
+  }
  }
  GlassPanel(Modifier.fillMaxWidth()){
  TextButton(onClick={testExpanded=!testExpanded},enabled=!busy,modifier=Modifier.fillMaxWidth()){Text(if(testExpanded)"Ocultar consulta de teste" else "Consulta de teste (avançado)")}
@@ -46,7 +65,7 @@ import kotlinx.coroutines.withContext
  Button(enabled=!busy&&prompt.isNotBlank()&&model.isNotBlank()&&remote&&paid,onClick={val n=provider;val m=model;val draft=Pedido(prompt,tipo,remote,paid,origem=if(remote) Origem.PUBLICA_REVISADA else Origem.DESCONHECIDA);val p=draft.copy(reviewPermit=ReviewPermit.issue(draft,n,m,android.os.SystemClock::elapsedRealtime));val e=economy;remote=false;paid=false;busy=true;scope.launch{try{result=withContext(Dispatchers.IO){val list=if(m.isBlank()) emptyList() else listOf(when(n){"Claude"->ClaudeProvider(m,vault);"Gemini"->GeminiProvider(m,vault);"DeepSeek"->DeepSeekProvider(m,vault);"Grok"->GrokProvider(m,vault);else->ChatGPTProvider(m,vault)});val a=NexusRouter(list).route(p,e,n);"${a.provedor} — ${if(a.simulada) "fallback sem IA" else "resposta API"}\n${a.texto}"}}catch(ex:kotlinx.coroutines.CancellationException){throw ex}catch(ex:Exception){result="Configuração inválida ou indisponível"}finally{busy=false}}}){Text("Consultar")}
  if(busy) LinearProgressIndicator(Modifier.fillMaxWidth())
  }
- if(result.isNotBlank()) Text(result)
+ if(result.isNotBlank()) Text(result,style=MaterialTheme.typography.bodySmall)
  }
  GlassPanel(Modifier.fillMaxWidth()){
   TextButton(onClick={localExpanded=!localExpanded},modifier=Modifier.fillMaxWidth()){Text(if(localExpanded)"Ocultar motor local" else "Configurar motor local (avançado)")}
