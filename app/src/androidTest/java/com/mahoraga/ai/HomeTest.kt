@@ -2,8 +2,10 @@ package com.mahoraga.ai
 
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTextInput
 import org.junit.Rule
 import org.junit.Test
 
@@ -23,8 +25,18 @@ class HomeTest {
   rule.onNodeWithText("Autorizo eventual cobrança desta consulta.").assertDoesNotExist()
  }
  @Test fun toolsNavigation(){
-  rule.onNodeWithText("Mais").performClick()
-  rule.onNodeWithText("Dia a dia").assertIsDisplayed()
+  rule.onNodeWithText("Menu").performClick()
+  rule.onAllNodesWithText("Dia a dia")[0].assertIsDisplayed()
   rule.onNodeWithText("Trabalho").assertIsDisplayed()
+  rule.onNodeWithText("Buscar ferramenta").performTextInput("Guardian")
+  rule.onNodeWithText("Guardian").assertIsDisplayed()
+  rule.onNodeWithText("Trabalho").assertDoesNotExist()
+ }
+ @Test fun routineForm(){
+  rule.onAllNodesWithText("Rotina")[0].performClick()
+  rule.onNodeWithText("+ Nova atividade").performClick()
+  rule.onNodeWithText("O que precisa fazer?").assertIsDisplayed()
+  rule.onNodeWithText("Cancelar").performClick()
+  rule.onNodeWithText("O que precisa fazer?").assertDoesNotExist()
  }
 }
