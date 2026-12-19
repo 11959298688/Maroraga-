@@ -17,4 +17,14 @@ class HomeTest {
   rule.onNodeWithText("‹ Início").performClick()
   rule.onNodeWithText("Olá, senhor Lucas").assertIsDisplayed()
  }
+ @Test fun compactChat(){
+  rule.onNodeWithText("Chat").performClick()
+  rule.onNodeWithText("Mensagem").assertIsDisplayed()
+  rule.onNodeWithText("Autorizo eventual cobrança desta consulta.").assertDoesNotExist()
+ }
+ @Test fun toolsNavigation(){
+  rule.onNodeWithText("Mais").performClick()
+  rule.onNodeWithText("Dia a dia").assertIsDisplayed()
+  rule.onNodeWithText("Trabalho").assertIsDisplayed()
+ }
 }
