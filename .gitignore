@@ -6,3 +6,9 @@ local.properties
 .env
 *.zip
 .idea/
+# Local inference runtime and weights (never commit)
+/llama/
+/models/
+*.gguf
+token-local.txt
+api-key.txt
