@@ -22,7 +22,7 @@ async function harness(origin,configured,opts={}) {
  const context=vm.createContext(sandbox);
  vm.runInContext(source,context);
  await new Promise(resolve=>setImmediate(resolve));
- return {get,requests,api:sandbox.window.mahoragaChat,submit:()=>get("chatForm").handlers.submit({preventDefault(){}})};
+ return {get,requests,win:sandbox.window,api:sandbox.window.mahoragaChat,submit:()=>get("chatForm").handlers.submit({preventDefault(){}})};
 }
 test("web público usa regras sem nenhuma chamada API",async()=>{
  const h=await harness("https://example.test",false);
@@ -101,4 +101,11 @@ test("resposta atrasada não entra na conversa selecionada",async()=>{
  h.api.restore([{text:"Segunda conversa",user:true,source:"Você"}]);
  finish();await sending;
  assert.equal(h.api.snapshot().messages.length,1);assert.equal(h.api.snapshot().messages[0].text,"Segunda conversa");
+});
+
+test("botão editar recebe índice correto após reabrir conversa",async()=>{
+ const h=await harness("https://example.test",false);
+ h.api.restore([{text:"um",user:true,source:"Você"},{text:"resposta",user:false,source:"Regras locais"},{text:"dois",user:true,source:"Você"}]);
+ const edit=h.get("messages").children[2].children[2];
+ let selected=-1;h.win.mahoragaWorkspace={editMessage:i=>{selected=i}};edit.handlers.click();assert.equal(selected,2);
 });

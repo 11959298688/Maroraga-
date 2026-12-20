@@ -1,6 +1,6 @@
 const {test}=require("node:test");
 const assert=require("node:assert/strict");
-const {create,capture,parse,serialize,titleFor}=require("./web/workspace.js");
+const {create,capture,parse,serialize,titleFor,editFrom,removeConversation}=require("./web/workspace.js");
 const msg=(text,user=true)=>({text,user,source:user?"Você":"Regras locais"});
 test("conversas independentes preservam mensagens e rascunhos temporários",()=>{
  const a=create(),b=create();
@@ -25,4 +25,17 @@ test("armazenamento não aceita dados RH nem excesso de mensagens",()=>{
 });
 test("parse descarta conversa inválida e elimina ID duplicado",()=>{
  const c=create();c.messages=[msg("teste")];const bad={...c,id:"bad",messages:[msg("TOTVS")]};const p=parse(JSON.stringify({version:1,selected:"bad",chats:[c,c,bad]}));assert.equal(p.chats.length,1);assert.equal(p.selected,c.id);
+});
+
+test("editar mensagem devolve revisão ao rascunho e remove respostas posteriores",()=>{
+ const c=create();capture(c,{messages:[msg("Olá"),msg("Olá!",false),msg("errado"),msg("resposta antiga",false),msg("outro")],draft:"anterior",context:"privado"});
+ const result=editFrom(c,2,"corrigido");
+ assert.equal(result.messages.length,2);assert.equal(result.draft,"corrigido");assert.equal(result.context,"");
+ assert.equal(c.messages.length,5);assert.throws(()=>editFrom(c,1,"não usuário"));assert.throws(()=>editFrom(c,2,"Meu RH"));
+});
+test("excluir conversa selecionada ou antiga não remove os restantes",()=>{
+ const a=create(),b=create(),c=create();
+ const next=removeConversation([a,b,c],b.id);
+ assert.deepEqual(next.map(x=>x.id),[a.id,c.id]);
+ const blank=removeConversation([b],b.id);assert.equal(blank.length,1);assert.notEqual(blank[0].id,b.id);assert.equal(blank[0].messages.length,0);
 });

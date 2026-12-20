@@ -27,7 +27,7 @@
     <div class="chat-list-head"><strong>Minhas conversas</strong><span id="chatCount"></span></div>
     <input id="chatSearch" type="search" placeholder="Buscar conversa" aria-label="Buscar conversa">
     <div id="chatList" class="chat-list"></div>
-    <button id="persistChats" class="nav persist-chats" aria-pressed="false">Salvar histórico neste PC</button>
+    <div class="history-actions"><button id="persistChats" class="nav persist-chats" aria-pressed="false">Salvar histórico neste PC</button><button id="clearChats" class="nav clear-chats" title="Excluir todas as conversas e cópias arquivadas">⌫ Limpar conversas</button></div>
     <p id="chatNotice" role="status">Chats mantidos nesta sessão.</p>
   </section>
   <div class="sidefoot">
@@ -93,6 +93,15 @@
     <button class="nav" id="privacyToggle" aria-pressed="false"><span aria-hidden="true" class="nav-icon">◐</span> Modo discreto</button>
     <button id="install" class="nav" hidden><span aria-hidden="true" class="nav-icon">↓</span> Instalar aplicativo</button>
   </nav><button id="saveChat" type="button">Arquivar cópia da conversa</button>
+</dialog>
+<dialog id="chatActionDialog" aria-labelledby="chatActionTitle">
+ <form id="chatActionForm" class="dialog-inner">
+  <h2 id="chatActionTitle"></h2><p id="chatActionDescription"></p>
+  <label for="chatActionInput" id="chatActionLabel" hidden>Texto</label>
+  <textarea id="chatActionInput" rows="4" hidden maxlength="4000"></textarea>
+  <p id="chatActionError" role="alert" hidden></p>
+  <div class="chat-dialog-actions"><button id="chatActionCancel" type="button">Cancelar</button><button id="chatActionConfirm" type="submit" class="primary">Confirmar</button></div>
+ </form>
 </dialog>
 </body>
 </html>

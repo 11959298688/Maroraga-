@@ -36,7 +36,7 @@ async function checkMode() {
   checking = false;
   mode();
 }
-function add(text, user, source) {
+function add(text, user, source, index=transcript.length) {
   $("welcome").hidden = true;
   const div = document.createElement("article");
   div.className = user ? "bubble user" : "bubble";
@@ -45,6 +45,10 @@ function add(text, user, source) {
   const body = document.createElement("div");
   body.textContent = text;
   div.append(small,body);
+  if(user){
+    const action=document.createElement("button");action.type="button";action.className="message-edit";action.textContent="✎ Editar";action.title="Editar esta mensagem";
+    action.addEventListener("click",()=>window.mahoragaWorkspace?.editMessage(index));div.append(action);
+  }
   messages.append(div);
   messages.scrollTop = messages.scrollHeight;
   if(!restoring){transcript.push({text,user,source});window.mahoragaWorkspace?.changed?.();}
@@ -99,7 +103,7 @@ $("cancel").addEventListener("click",()=>{pending?.abort();});
 function restoreChat(items=[],draft="",prior=""){
   ++generation;pending?.abort();pending=null;messages.querySelectorAll(".bubble").forEach(node=>node.remove());
   $("welcome").hidden=items.length>0;transcript=items.map(x=>({...x}));restoring=true;
-  try{for(const x of transcript)add(x.text,x.user,x.source)}finally{restoring=false}
+  try{transcript.forEach((x,i)=>add(x.text,x.user,x.source,i))}finally{restoring=false}
   prompt.value=draft;context.value=prior;approve.checked=false;mode();busy(false);
 }
 window.mahoragaChat={snapshot:()=>({messages:transcript.map(x=>({...x})),draft:prompt.value,context:context.value}),restore:restoreChat,isPending:()=>!!pending};

@@ -9,6 +9,17 @@
     chat.messages=snapshot.messages.map(m=>({...m}));chat.draft=snapshot.draft;chat.context=snapshot.context;
     if(!chat.manual)chat.title=titleFor(chat.messages);chat.updated=Date.now();return chat;
   }
+  function editFrom(chat,index,text){
+    if(!Number.isInteger(index)||!chat.messages[index]?.user)throw Error("Mensagem não encontrada.");
+    text=String(text).trim();if(!text||text.length>4000||restricted(text))throw Error("Mensagem inválida ou bloqueada pela proteção RH.");
+    const revised={...chat,messages:chat.messages.slice(0,index).map(m=>({...m})),draft:text,context:"",updated:Date.now()};
+    if(!revised.manual)revised.title=titleFor(revised.messages);
+    return revised;
+  }
+  function removeConversation(list,id){
+    const remaining=list.filter(c=>c.id!==id);
+    return remaining.length?remaining:[create()];
+  }
   function serialize(chats,selected){
     const filtered=chats.map(c=>{
       if(c.messages.length>MAX_SAVED_MESSAGES)throw Error("Uma conversa tem mais de 200 mensagens; não foi salva automaticamente.");
@@ -28,7 +39,7 @@
     }
     return {chats,selected:ids.has(obj.selected)?obj.selected:chats[0]?.id};
   }
-  if(typeof module!=="undefined"&&module.exports){module.exports={create,capture,parse,serialize,titleFor};return}
+  if(typeof module!=="undefined"&&module.exports){module.exports={create,capture,parse,serialize,titleFor,editFrom,removeConversation};return}
   const $=id=>document.getElementById(id), api=window.mahoragaChat;
   const local=location.origin==="http://127.0.0.1:8765";
   let persisted=false, chats=[],selected=null, readFailed=false;
@@ -47,8 +58,12 @@
     const q=$("chatSearch").value.trim().toLowerCase(), list=$("chatList");list.replaceChildren();
     const rows=chats.filter(c=>!q||c.title.toLowerCase().includes(q)||c.messages.some(m=>m.text.toLowerCase().includes(q))).sort((a,b)=>b.updated-a.updated);
     for(const c of rows){
-      const b=document.createElement("button");b.type="button";b.className="chat-row"+(c.id===selected?" active":"");b.setAttribute("aria-current",c.id===selected?"true":"false");
-      const icon=document.createElement("span");icon.textContent="◷";icon.setAttribute("aria-hidden","true");const title=document.createElement("span");title.className="chat-row-text";title.textContent=c.title;b.title=c.title;b.append(icon,title);b.addEventListener("click",()=>switchTo(c.id));list.append(b)
+      const row=document.createElement("div");row.className="chat-entry"+(c.id===selected?" selected":"");
+      const b=document.createElement("button");b.type="button";b.className="chat-row";b.setAttribute("aria-current",c.id===selected?"true":"false");
+      const icon=document.createElement("span");icon.textContent="◷";icon.setAttribute("aria-hidden","true");const title=document.createElement("span");title.className="chat-row-text";title.textContent=c.title;b.title=c.title;b.append(icon,title);b.addEventListener("click",()=>switchTo(c.id));
+      const rename=document.createElement("button");rename.type="button";rename.className="chat-mini";rename.textContent="✎";rename.title="Renomear "+c.title;rename.setAttribute("aria-label",rename.title);rename.addEventListener("click",()=>renameDialog(c.id));
+      const del=document.createElement("button");del.type="button";del.className="chat-mini danger";del.textContent="×";del.title="Excluir "+c.title;del.setAttribute("aria-label",del.title);del.addEventListener("click",()=>deleteDialog(c.id));
+      row.append(b,rename,del);list.append(row);
     }
     if(!rows.length){const p=document.createElement("p");p.textContent="Nenhuma conversa encontrada.";list.append(p)}
     $("chatCount").textContent=String(chats.length);$("activeChatTitle").textContent=active()?.title||"Mahoraga";
@@ -67,16 +82,64 @@
     if(chats.length>=MAX_CHATS){notice("Limite de 100 conversas. Exclua uma para criar outra.");return}
     const interrupted=api.isPending();snapshot();const c=create();chats.push(c);selected=c.id;restore(c);persist();if(interrupted)notice("Consulta anterior interrompida no cliente; o motor pode continuar.");
   }
-  window.mahoragaWorkspace={newChat,changed:()=>{snapshot();render();persist()}};
-  $("chatSearch").addEventListener("input",render);
-  $("renameChat").addEventListener("click",()=>{
-    if(privateMode())return;const c=active();const name=window.prompt("Nome da conversa",c.title);if(name===null)return;
-    const t=name.trim();if(!t||t.length>100||restricted(t)){notice("Nome inválido. Use até 100 caracteres, sem dados RH.");return}
-    c.title=t;c.manual=true;c.updated=Date.now();render();persist()
+  const actionDialog=$("chatActionDialog"), actionInput=$("chatActionInput");
+  let onConfirm=null;
+  function action({title,description,label="",value="",confirm="Confirmar",danger=false,max=4000,run}){
+    if(privateMode())return;
+    $("chatActionTitle").textContent=title;$("chatActionDescription").textContent=description;
+    $("chatActionLabel").textContent=label;$("chatActionLabel").hidden=!label;
+    actionInput.hidden=!label;actionInput.required=!!label;actionInput.maxLength=max;actionInput.value=value;
+    $("chatActionError").hidden=true;$("chatActionConfirm").textContent=confirm;
+    $("chatActionConfirm").classList.toggle("danger-confirm",danger);onConfirm=run;
+    actionDialog.showModal();if(label)actionInput.focus();else $("chatActionCancel").focus();
+  }
+  $("chatActionCancel").addEventListener("click",()=>actionDialog.close());
+  actionDialog.addEventListener("close",()=>{onConfirm=null;actionInput.value=""});
+  $("chatActionForm").addEventListener("submit",e=>{
+    e.preventDefault();try{if(onConfirm){onConfirm(actionInput.value);actionDialog.close()}}
+    catch(err){$("chatActionError").textContent=err.message;$("chatActionError").hidden=false}
   });
-  $("deleteChat").addEventListener("click",()=>{
-    if(privateMode()||!window.confirm("Excluir a conversa selecionada?"))return;
-    chats=chats.filter(c=>c.id!==selected);if(!chats.length)chats.push(create());selected=[...chats].sort((a,b)=>b.updated-a.updated)[0].id;restore(active());persist()
+  function renameDialog(id){
+    const c=chats.find(x=>x.id===id);if(!c)return;
+    action({title:"Renomear conversa",description:"Escolha um nome para encontrar esta conversa mais facilmente.",label:"Nome da conversa",value:c.title,max:100,confirm:"Salvar nome",run(name){
+      const text=name.trim();if(!text||text.length>100||restricted(text))throw Error("Nome inválido. Use até 100 caracteres, sem dados RH.");
+      c.title=text;c.manual=true;c.updated=Date.now();render();persist();
+    }});
+  }
+  function deleteDialog(id){
+    const c=chats.find(x=>x.id===id);if(!c)return;
+    action({title:"Excluir conversa?",description:"A conversa “"+c.title+"” será removida da lista e do histórico salvo neste navegador. Cópias arquivadas manualmente são separadas.",confirm:"Excluir conversa",danger:true,run(){
+      snapshot();const previous=chats,old=selected;
+      chats=removeConversation(chats,id);if(id===selected)selected=[...chats].sort((a,b)=>b.updated-a.updated)[0].id;
+      if(!persist()){chats=previous;selected=old;throw Error("Não foi possível atualizar o histórico local. Nada foi excluído.")}
+      if(id===old)restore(active());else render();notice("Conversa excluída.");
+    }});
+  }
+  function editMessage(index){
+    if(privateMode())return;snapshot();const c=active(),m=c.messages[index];if(!m?.user)return;
+    action({title:"Editar mensagem",description:"A versão anterior desta mensagem e as respostas posteriores serão removidas. O texto revisado volta ao campo de mensagem; você poderá revisar e enviar. Isso também substitui o rascunho atual.",label:"Sua mensagem",value:m.text,confirm:"Revisar e continuar",run(text){
+      if(selected!==c.id)throw Error("Você mudou de conversa.");
+      const revised=editFrom(c,index,text),previous=chats;
+      chats=chats.map(x=>x.id===c.id?revised:x);
+      if(!persist()){chats=previous;throw Error("Não foi possível gravar a edição. A conversa foi preservada.")}
+      restore(revised);notice("Mensagem revisada. Envie quando estiver pronto.");
+      setTimeout(()=>$("prompt").focus(),0);
+    }});
+  }
+  window.mahoragaWorkspace={newChat,editMessage,changed:()=>{snapshot();render();persist()}};
+  $("chatSearch").addEventListener("input",render);
+  $("renameChat").addEventListener("click",()=>renameDialog(selected));
+  $("deleteChat").addEventListener("click",()=>deleteDialog(selected));
+  $("clearChats").addEventListener("click",()=>{
+    action({title:"Limpar todas as conversas?",description:"Remove todos os chats desta sessão, o histórico salvo neste navegador e as cópias arquivadas manualmente. Biblioteca, memória, rotina e demais módulos serão preservados. Feche outras abas do Mahoraga antes de confirmar.",confirm:"Limpar tudo",danger:true,run(){
+      if(local){try{localStorage.removeItem(KEY)}catch{throw Error("Não foi possível apagar o histórico salvo. Nenhuma conversa foi removida.")}}
+      const blank=create();chats=[blank];selected=blank.id;readFailed=false;
+      // Stop pending requests before clearing any archive; an old reply must not enter the new chat.
+      restore(blank);
+      let archiveError=false;try{window.mahoragaBeta?.clearArchives()}catch{archiveError=true}
+      if(persisted){if(!persist()){persisted=false;render()}}
+      notice(archiveError?"Chats removidos; falha ao limpar cópias manuais. Exclua-as na central de ferramentas.":"Histórico e cópias de conversas limpos. Biblioteca e memória preservadas.");
+    }});
   });
   $("persistChats").addEventListener("click",()=>{
     if(!local||privateMode())return;

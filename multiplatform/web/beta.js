@@ -19,12 +19,17 @@
     if(!title||title.length>120||body.length>12000||restricted(title+" "+body)) throw Error("Texto inválido, acima do limite ou bloqueado pela proteção RH.");
     return {id:Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,10),title,body,date:new Date().toISOString(),done:false};
   }
-  if(typeof module!=="undefined"&&module.exports){module.exports={parse,makeEntry,restricted};return;}
+  function clearArchiveData(raw){
+    const obj=JSON.parse(raw);
+    if(!obj||typeof obj!=="object"||Array.isArray(obj))throw Error("Arquivo manual inválido.");
+    return JSON.stringify({...obj,history:[]});
+  }
+  if(typeof module!=="undefined"&&module.exports){module.exports={parse,makeEntry,restricted,clearArchiveData};return;}
   const $=id=>document.getElementById(id);
   const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
   const local=location.origin==="http://127.0.0.1:8765";
   const dialog=$("moduleDialog"),content=$("moduleContent"),status=$("moduleStatus"),prompt=$("prompt");
-  const names={history:"Conversas",library:"Biblioteca",memory:"Memória pessoal",routine:"Rotina",research:"Pesquisa",creative:"Estúdio criativo",work:"Trabalho",study:"Estudos",voice:"Voz e áudio",walk:"Modo passeio",guardian:"Guardian",lab:"Evolução e laboratório"};
+  const names={history:"Cópias arquivadas",library:"Biblioteca",memory:"Memória pessoal",routine:"Rotina",research:"Pesquisa",creative:"Estúdio criativo",work:"Trabalho",study:"Estudos",voice:"Voz e áudio",walk:"Modo passeio",guardian:"Guardian",lab:"Evolução e laboratório"};
   const hints={library:"Salve referências e textos de conhecimento; consulte por palavra-chave. Não há indexação por IA neste beta.",memory:"Registre preferências e lembretes manualmente. Ainda não são consultados automaticamente pelo chat.",routine:"Crie atividades, horários e marque tarefas concluídas. Sem notificações automáticas.",research:"Organize perguntas, fontes e anotações. Não realiza busca automática na internet.",creative:"Guarde roteiros, ideias de vídeo, imagem, áudio e projetos. Geração multimídia ainda não conectada.",work:"Organize tarefas de trabalho sem informações pessoais, credenciais ou RH. Integrações externas não estão ativas.",study:"Anote temas, materiais e resumos de estudo.",lab:"Registre testes, erros e melhorias para acompanhar a evolução. Não altera código automaticamente."};
   let storageError=false, state=parse(null);
   if(local)try{state=parse(localStorage.getItem(KEY))}catch{storageError=true}
@@ -52,7 +57,7 @@
       const items=[["Motor",$("engineStatus").textContent],["Armazenamento",local&&!storageError?"Disponível para gravação explícita":"Indisponível"],["Microfone",session?"Sessão de voz iniciada":"Desligado"],["Nuvem","Cloudflare/Supabase não conectados nesta interface"],["Controle do Windows","Não implementado"],["RH LOCK","Filtro textual ativo; módulo RH continua exclusivamente simulado"]];
       const grid=el("div",undefined,"beta-grid");for(const [a,b] of items){const card=el("div",undefined,"beta-entry");card.append(el("h3",a),el("p",b));grid.append(card)}content.append(grid);return;
     }
-    if(k==="history"){info("Salve explicitamente uma conversa usando o botão no topo. O histórico local é apenas para leitura; não é enviado ao motor.");content.append(list(k));return;}
+    if(k==="history"){info("As cópias manuais ficam aqui. Para reabrir, editar ou excluir conversas, use a barra lateral. Cópias são somente leitura.");content.append(list(k));return;}
     info(hints[k]);
     if(k==="lab"){info("NEXUS online, voz contínua, conexão Bluetooth, OCR, automação Windows, ferramentas de criação, sincronização e sensores são módulos planejados. Nenhuma ação automática foi ativada.")}
     if(k==="research"){const q=el("input");q.className="beta-search";q.placeholder="Buscar na biblioteca local";q.setAttribute("aria-label","Buscar na biblioteca local");const results=el("div",undefined,"beta-list");q.addEventListener("input",()=>{results.replaceChildren();const term=q.value.trim().toLowerCase();if(!term)return;const matches=state.library.filter(x=>(x.title+" "+x.body).toLowerCase().includes(term));for(const x of matches)results.append(el("div",x.title+" — "+x.body,"beta-entry"));if(!matches.length)results.append(el("p","Nenhum resultado local."));});content.append(q,results)}
@@ -77,7 +82,7 @@
   document.querySelectorAll("[data-module]").forEach(b=>b.addEventListener("click",()=>open(b.dataset.module)));
   $("closeModule").addEventListener("click",()=>dialog.close());
   $("saveChat").addEventListener("click",()=>{
-    const body=Array.from(document.querySelectorAll("#messages .bubble")).map(n=>n.innerText).join("\n\n");
+    const body=window.mahoragaChat.snapshot().messages.map(m=>m.source+"\n"+m.text).join("\n\n");
     if(!body){$("voiceStatus").textContent="Nenhuma mensagem para salvar.";return}
     if(!window.confirm("Salvar esta conversa neste navegador, sem criptografia? Não salve dados pessoais sensíveis ou RH."))return;
     try{add("history","Conversa de "+new Date().toLocaleString("pt-BR"),body);open("history");say("Conversa salva.")}catch(e){$("voiceStatus").textContent=e.message}
@@ -127,6 +132,6 @@
   $("readButton").addEventListener("click",readLast);
   $("newChat").addEventListener("click",()=>{stopVoice(true);stopReading()});
   $("chatForm").addEventListener("submit",()=>stopVoice(true));
-  window.mahoragaBeta={stopAudio:()=>{stopVoice(true);stopReading()}};
+  window.mahoragaBeta={stopAudio:()=>{stopVoice(true);stopReading()},clearArchives:()=>{if(local){const raw=localStorage.getItem(KEY);if(raw!==null){const next=clearArchiveData(raw);localStorage.setItem(KEY,next);state=parse(next)}else state={...state,history:[]}}else state={...state,history:[]}}};
   window.addEventListener("pagehide",()=>{stopVoice(true);stopReading()});
 })();
