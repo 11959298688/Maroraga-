@@ -1,0 +1,14 @@
+name = "mahoraga-nexus"
+main = "src/worker.mjs"
+compatibility_date = "2026-12-20"
+workers_dev = false
+preview_urls = false
+
+[ai]
+binding = "AI"
+
+[vars]
+SUPABASE_URL = "https://djdecisezuedcuwirwvd.supabase.co"
+# Set SUPABASE_PUBLISHABLE_KEY and OWNER_USER_ID as Worker secrets.
+# Disabled until owner, key, and confirmed Workers Free plan are configured.
+ENABLE_INFERENCE = "false"
