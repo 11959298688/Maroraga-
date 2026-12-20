@@ -17,7 +17,7 @@ import local_engine
 WEB = ROOT / "web"
 HOST = "127.0.0.1"
 PORT = 8765
-ASSETS = {"/": "index.html", "/index.html": "index.html", "/app.js": "app.js",
+ASSETS = {"/": "index.html", "/index.html": "index.html", "/app.js": "app.js", "/beta.js": "beta.js",
           "/style.css": "style.css", "/manifest.webmanifest": "manifest.webmanifest",
           "/sw.js": "sw.js", "/icon-192.png": "icon-192.png", "/icon-512.png": "icon-512.png"}
 BODY_LIMIT = 32 * 1024
@@ -68,7 +68,7 @@ class Handler(BaseHTTPRequestHandler):
         name = ASSETS.get(self.path)
         if not name:
             return self.json_response(404, {"error": "Não encontrado."})
-        mime = {"manifest.webmanifest": "application/manifest+json", "app.js":"text/javascript", "sw.js":"text/javascript"}.get(name)
+        mime = {"manifest.webmanifest": "application/manifest+json", "app.js":"text/javascript", "beta.js":"text/javascript", "sw.js":"text/javascript"}.get(name)
         mime = mime or mimetypes.guess_type(name)[0] or "application/octet-stream"
         try:
             return self.send_bytes(200, (WEB / name).read_bytes(), mime)
@@ -139,3 +139,4 @@ def main():
 
 if __name__ == "__main__":
     raise SystemExit(main())
+

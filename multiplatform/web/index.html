@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="style.css">
 <title>Mahoraga AI</title>
 <script src="app.js" defer></script>
+<script src="beta.js" defer></script>
 </head>
 <body>
 <div class="shell">
@@ -19,16 +20,32 @@
   <nav aria-label="Áreas">
     <button id="newChat" class="nav active"><span aria-hidden="true" class="nav-icon">＋</span> Nova conversa</button>
     <button id="setup" class="nav"><span aria-hidden="true" class="nav-icon">⚙</span> NEXUS · Configurar</button>
+    <div class="nav-label">Espaço pessoal</div>
+    <button class="nav" data-module="history"><span aria-hidden="true" class="nav-icon">◷</span> Conversas</button>
+    <button class="nav" data-module="library"><span aria-hidden="true" class="nav-icon">▤</span> Biblioteca</button>
+    <button class="nav" data-module="memory"><span aria-hidden="true" class="nav-icon">◇</span> Memória</button>
+    <button class="nav" data-module="routine"><span aria-hidden="true" class="nav-icon">☷</span> Rotina</button>
+    <button class="nav" data-module="research"><span aria-hidden="true" class="nav-icon">⌕</span> Pesquisa</button>
+    <button class="nav" data-module="creative"><span aria-hidden="true" class="nav-icon">✧</span> Estúdio criativo</button>
+    <button class="nav" data-module="work"><span aria-hidden="true" class="nav-icon">▣</span> Trabalho</button>
+    <button class="nav" data-module="study"><span aria-hidden="true" class="nav-icon">▥</span> Estudos</button>
+    <div class="nav-label">Assistente e dispositivo</div>
+    <button class="nav" data-module="voice"><span aria-hidden="true" class="nav-icon">◉</span> Voz</button>
+    <button class="nav" data-module="walk"><span aria-hidden="true" class="nav-icon">⌖</span> Modo passeio</button>
+    <button class="nav" data-module="guardian"><span aria-hidden="true" class="nav-icon">⬡</span> Guardian</button>
+    <button class="nav" data-module="lab"><span aria-hidden="true" class="nav-icon">⚙</span> Evolução e laboratório</button>
+    <button class="nav" id="privacyToggle" aria-pressed="false"><span aria-hidden="true" class="nav-icon">◐</span> Modo discreto</button>
     <button id="install" class="nav" hidden><span aria-hidden="true" class="nav-icon">↓</span> Instalar aplicativo</button>
   </nav>
   <div class="sidefoot">
     <div class="status-line"><span class="dot"></span><span id="deviceStatus">Verificando modo…</span></div>
-    <small>As conversas desta sessão não são salvas automaticamente.</small>
+    <small>Beta · armazenamento local sob sua autorização.</small>
     <div class="profile"><span class="profile-avatar" aria-hidden="true">L</span><div><strong>Senhor Lucas</strong><span>Perfil local</span></div></div>
   </div>
 </aside>
 <main>
-  <header><div class="header-title"><img src="icon-192.png" width="36" height="36" alt=""><div><h1>Mahoraga</h1><span>Assistente pessoal</span></div></div><div id="engineStatus" class="pill" role="status">Verificando…</div></header>
+  <header><div class="header-title"><img src="icon-192.png" width="36" height="36" alt=""><div><h1>Mahoraga</h1><span>Assistente pessoal</span></div></div><div class="header-actions"><button id="saveChat" type="button" title="Salvar esta conversa localmente">Salvar conversa</button><div id="engineStatus" class="pill" role="status">Verificando…</div></div></header>
+  <div id="privacyBanner" hidden>Modo discreto: conteúdo ocultado nesta tela. Não é bloqueio de segurança.</div>
   <section class="conversation" id="messages" aria-label="Conversa" aria-live="polite">
     <div class="welcome" id="welcome">
       <div class="hero"><div class="hero-orbit"><img src="icon-512.png" alt="" width="104" height="104"></div><div class="hero-copy"><p class="eyebrow">Olá, senhor Lucas.</p><h2>Como posso ajudar?</h2><p id="modeDescription">Aguarde a verificação do motor local.</p></div></div>
@@ -44,11 +61,18 @@
     <form id="chatForm">
       <label for="prompt" class="sr">Sua mensagem</label><textarea id="prompt" rows="2" maxlength="4000" placeholder="Escreva uma mensagem para Mahoraga…" required></textarea>
       <div id="approvalRow" hidden><label class="approval"><input id="approve" type="checkbox"> Revisei e autorizo enviar esta mensagem e o contexto opcional ao motor local, sem dados pessoais ou RH.</label><details><summary>Contexto opcional</summary><label for="context" class="sr">Contexto revisado</label><textarea id="context" rows="2" maxlength="2000" placeholder="Contexto público que deseja incluir"></textarea></details></div>
-      <div class="actions"><span id="hint" role="status">Verificando o modo de conversa.</span><button type="button" id="cancel" hidden>Cancelar</button><button type="submit" class="primary" id="send">Enviar <span aria-hidden="true">↑</span></button></div>
+      <div class="voice-strip" aria-live="polite"><span id="voiceStatus">Microfone desligado</span><span id="voiceWave" aria-hidden="true" hidden>▂▅▃▇▆▂▅</span></div>
+      <div class="actions"><button type="button" id="micButton" class="voice-control" title="Ditar mensagem">◉ <span>Voz</span></button><button type="button" id="readButton" class="voice-control" title="Ler última resposta">♬ <span>Ouvir</span></button><span id="hint" role="status">Verificando o modo de conversa.</span><button type="button" id="cancel" hidden>Cancelar</button><button type="submit" class="primary" id="send">Enviar <span aria-hidden="true">↑</span></button></div>
     </form>
   </section>
 </main>
 </div>
-<dialog id="settings"><div class="dialog-inner"><h2>Configurar o motor</h2><p>Para usar inteligência generativa, execute o programa local do Mahoraga e um llama-server confiável no mesmo computador. A aplicação Web pública não se conecta automaticamente a computadores nem envia dados a serviços pagos.</p><ol><li>Instale o Python 3.10+ e o llama.cpp.</li><li>Configure um modelo GGUF autorizado com alias <code>mahoraga</code> na porta 8080, em 127.0.0.1.</li><li>Execute <code>iniciar-windows.bat</code> ou <code>iniciar-linux.sh</code> e digite o token local no terminal.</li></ol><p>No navegador compatível, use o menu de instalação para adicionar Mahoraga à tela inicial. No site hospedado, somente as funções locais de regras estarão disponíveis até existir um backend autorizado.</p><p>O token configurado não comprova que o modelo está funcionando. Preparar o teste substitui o rascunho e o contexto; revise e autorize o envio da mensagem pública no chat.</p><button id="refreshEngine">Reverificar configuração</button> <button id="testEngine" disabled>Preparar teste de conexão</button> <button id="closeSettings" class="primary">Fechar</button></div></dialog>
+<dialog id="settings"><div class="dialog-inner"><h2>NEXUS · Central de inteligência</h2><div class="beta-info"><strong>Motor local</strong> · configuração disponível abaixo.<br><strong>NEXUS online</strong> · Gemini, ChatGPT, Claude, DeepSeek e Grok: integração planejada para esta versão desktop. Sem consulta ou cobrança automática.<br><strong>Cloudflare + Supabase</strong> · conexão ainda pendente nesta interface.</div><p>Para usar inteligência generativa, execute o programa local do Mahoraga e um llama-server confiável no mesmo computador. A aplicação Web pública não se conecta automaticamente a computadores nem envia dados a serviços pagos.</p><ol><li>Instale o Python 3.10+ e o llama.cpp.</li><li>Configure um modelo GGUF autorizado com alias <code>mahoraga</code> na porta 8080, em 127.0.0.1.</li><li>Execute <code>iniciar-windows.bat</code> ou <code>iniciar-linux.sh</code> e digite o token local no terminal.</li></ol><p>No navegador compatível, use o menu de instalação para adicionar Mahoraga à tela inicial. No site hospedado, somente as funções locais de regras estarão disponíveis até existir um backend autorizado.</p><p>O token configurado não comprova que o modelo está funcionando. Preparar o teste substitui o rascunho e o contexto; revise e autorize o envio da mensagem pública no chat.</p><button id="refreshEngine">Reverificar configuração</button> <button id="testEngine" disabled>Preparar teste de conexão</button> <button id="closeSettings" class="primary">Fechar</button></div></dialog>
+<dialog id="moduleDialog" aria-labelledby="moduleTitle">
+  <div class="module-head"><div><p class="eyebrow">MAHORAGA BETA</p><h2 id="moduleTitle"></h2></div><button id="closeModule" aria-label="Fechar módulo">✕</button></div>
+  <div id="moduleContent"></div>
+  <p id="moduleStatus" role="status" class="module-status"></p>
+</dialog>
 </body>
 </html>
+
