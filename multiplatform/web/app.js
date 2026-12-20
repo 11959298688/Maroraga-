@@ -105,6 +105,7 @@ $("testEngine").addEventListener("click",()=>{
   prompt.focus();
 });
 $("setup").addEventListener("click",()=>$("settings").showModal());
+$("welcomeSetup").addEventListener("click",()=>$("settings").showModal());
 $("closeSettings").addEventListener("click",()=>$("settings").close());
 window.addEventListener("beforeinstallprompt",event=>{event.preventDefault();installEvent=event;$("install").hidden=false;});
 $("install").addEventListener("click",async()=>{if(!installEvent)return;await installEvent.prompt();installEvent=null;$("install").hidden=true;});

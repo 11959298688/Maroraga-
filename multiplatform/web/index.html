@@ -14,25 +14,39 @@
 </head>
 <body>
 <div class="shell">
-<aside>
- <div class="brand"><img src="icon-192.png" width="54" height="54" alt=""><div>MAHORAGA<span>Assistente pessoal</span></div></div>
- <nav aria-label="Áreas"><button id="newChat" class="nav active">+ Nova conversa</button><button id="setup" class="nav">Configuração do motor</button><button id="install" class="nav" hidden>Instalar aplicativo</button></nav>
- <div class="sidefoot"><span class="dot"></span><span id="deviceStatus">Verificando modo…</span><small>Dados da sessão não são salvos automaticamente.</small></div>
+<aside aria-label="Menu principal">
+  <div class="brand"><img src="icon-192.png" width="44" height="44" alt=""><div>MAHORAGA<span>Assistente pessoal</span></div></div>
+  <nav aria-label="Áreas">
+    <button id="newChat" class="nav active"><span aria-hidden="true" class="nav-icon">＋</span> Nova conversa</button>
+    <button id="setup" class="nav"><span aria-hidden="true" class="nav-icon">⚙</span> NEXUS · Configurar</button>
+    <button id="install" class="nav" hidden><span aria-hidden="true" class="nav-icon">↓</span> Instalar aplicativo</button>
+  </nav>
+  <div class="sidefoot">
+    <div class="status-line"><span class="dot"></span><span id="deviceStatus">Verificando modo…</span></div>
+    <small>As conversas desta sessão não são salvas automaticamente.</small>
+    <div class="profile"><span class="profile-avatar" aria-hidden="true">L</span><div><strong>Senhor Lucas</strong><span>Perfil local</span></div></div>
+  </div>
 </aside>
 <main>
- <header><div><div class="eyebrow">MAHORAGA NEXUS</div><h1>Olá, senhor Lucas.</h1></div><div id="engineStatus" class="pill" role="status">Verificando…</div></header>
- <section class="conversation" id="messages" aria-label="Conversa" aria-live="polite">
-   <div class="welcome" id="welcome"><img src="icon-512.png" alt="" width="115" height="115"><h2>Como posso ajudar?</h2><p id="modeDescription">Aguarde a verificação do motor local.</p>
-    <div class="suggestions"><button data-prompt="Me ajude a planejar meu dia.">Planejar minha rotina</button><button data-prompt="Me ajude a organizar uma cena de animação.">Estúdio criativo</button><button data-prompt="Como funciona o Mahoraga?">Conhecer o Mahoraga</button></div>
-   </div>
- </section>
- <section class="composer">
- <form id="chatForm">
-  <label for="prompt" class="sr">Sua mensagem</label><textarea id="prompt" rows="3" maxlength="4000" placeholder="Escreva sua mensagem…" required></textarea>
-  <div id="approvalRow" hidden><label class="approval"><input id="approve" type="checkbox"> Revisei e autorizo enviar esta mensagem e o contexto opcional ao motor local, sem dados pessoais ou RH.</label><details><summary>Contexto opcional</summary><label for="context" class="sr">Contexto revisado</label><textarea id="context" rows="2" maxlength="2000" placeholder="Contexto público que deseja incluir"></textarea></details></div>
-  <div class="actions"><span id="hint" role="status">Verificando o modo de conversa.</span><button type="button" id="cancel" hidden>Cancelar</button><button type="submit" class="primary" id="send">Enviar <span aria-hidden="true">↑</span></button></div>
- </form>
- </section>
+  <header><div class="header-title"><img src="icon-192.png" width="36" height="36" alt=""><div><h1>Mahoraga</h1><span>Assistente pessoal</span></div></div><div id="engineStatus" class="pill" role="status">Verificando…</div></header>
+  <section class="conversation" id="messages" aria-label="Conversa" aria-live="polite">
+    <div class="welcome" id="welcome">
+      <div class="hero"><div class="hero-orbit"><img src="icon-512.png" alt="" width="104" height="104"></div><div class="hero-copy"><p class="eyebrow">Olá, senhor Lucas.</p><h2>Como posso ajudar?</h2><p id="modeDescription">Aguarde a verificação do motor local.</p></div></div>
+      <div class="suggestions" aria-label="Sugestões de conversa">
+        <button data-prompt="Me ajude a planejar meu dia."><span class="suggestion-icon" aria-hidden="true">◫</span><span><strong>Planejar minha rotina</strong><small>Organizar tarefas do dia</small></span><span class="chevron" aria-hidden="true">↗</span></button>
+        <button data-prompt="Me ajude a organizar uma cena de animação."><span class="suggestion-icon" aria-hidden="true">✧</span><span><strong>Estúdio criativo</strong><small>Estruturar ideias e roteiros</small></span><span class="chevron" aria-hidden="true">↗</span></button>
+        <button data-prompt="Como funciona o Mahoraga?"><span class="suggestion-icon" aria-hidden="true">◇</span><span><strong>Conhecer o Mahoraga</strong><small>Entender o assistente</small></span><span class="chevron" aria-hidden="true">↗</span></button>
+      </div>
+      <button id="welcomeSetup" class="setup-link">Configurar inteligência <span aria-hidden="true">→</span></button>
+    </div>
+  </section>
+  <section class="composer" aria-label="Escrever mensagem">
+    <form id="chatForm">
+      <label for="prompt" class="sr">Sua mensagem</label><textarea id="prompt" rows="2" maxlength="4000" placeholder="Escreva uma mensagem para Mahoraga…" required></textarea>
+      <div id="approvalRow" hidden><label class="approval"><input id="approve" type="checkbox"> Revisei e autorizo enviar esta mensagem e o contexto opcional ao motor local, sem dados pessoais ou RH.</label><details><summary>Contexto opcional</summary><label for="context" class="sr">Contexto revisado</label><textarea id="context" rows="2" maxlength="2000" placeholder="Contexto público que deseja incluir"></textarea></details></div>
+      <div class="actions"><span id="hint" role="status">Verificando o modo de conversa.</span><button type="button" id="cancel" hidden>Cancelar</button><button type="submit" class="primary" id="send">Enviar <span aria-hidden="true">↑</span></button></div>
+    </form>
+  </section>
 </main>
 </div>
 <dialog id="settings"><div class="dialog-inner"><h2>Configurar o motor</h2><p>Para usar inteligência generativa, execute o programa local do Mahoraga e um llama-server confiável no mesmo computador. A aplicação Web pública não se conecta automaticamente a computadores nem envia dados a serviços pagos.</p><ol><li>Instale o Python 3.10+ e o llama.cpp.</li><li>Configure um modelo GGUF autorizado com alias <code>mahoraga</code> na porta 8080, em 127.0.0.1.</li><li>Execute <code>iniciar-windows.bat</code> ou <code>iniciar-linux.sh</code> e digite o token local no terminal.</li></ol><p>No navegador compatível, use o menu de instalação para adicionar Mahoraga à tela inicial. No site hospedado, somente as funções locais de regras estarão disponíveis até existir um backend autorizado.</p><p>O token configurado não comprova que o modelo está funcionando. Preparar o teste substitui o rascunho e o contexto; revise e autorize o envio da mensagem pública no chat.</p><button id="refreshEngine">Reverificar configuração</button> <button id="testEngine" disabled>Preparar teste de conexão</button> <button id="closeSettings" class="primary">Fechar</button></div></dialog>
