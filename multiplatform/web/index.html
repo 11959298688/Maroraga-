@@ -17,10 +17,10 @@
 <body>
 <div class="shell">
 <aside aria-label="Menu principal">
-  <div class="brand"><img src="icon-192.png" width="44" height="44" alt=""><div>MAHORAGA<span>Assistente pessoal</span></div></div>
+  <div class="brand"><img src="icon-192.png" width="48" height="48" alt=""><div>MAHORAGA<span>Seu espaço de inteligência</span></div></div>
   <nav aria-label="Conversas e ferramentas" class="workspace-nav">
     <button id="newChat" class="nav active"><span aria-hidden="true" class="nav-icon">＋</span> Nova conversa</button>
-    <button id="toolsOpen" class="nav"><span aria-hidden="true" class="nav-icon">▦</span> Ferramentas e NEXUS</button>
+    <button id="toolsOpen" class="nav"><span aria-hidden="true" class="nav-icon">▦</span> Central de ferramentas</button>
     <button class="nav" id="discreteShortcut" aria-pressed="false"><span aria-hidden="true" class="nav-icon">◐</span> Modo discreto</button>
   </nav>
   <section class="chat-sidebar" aria-label="Minhas conversas">
@@ -37,17 +37,23 @@
   </div>
 </aside>
 <main>
-  <header><div class="header-title"><img src="icon-192.png" width="36" height="36" alt=""><div><h1 id="activeChatTitle">Mahoraga</h1><span>MAHORAGA · Conversa</span></div></div><div class="header-actions"><button id="renameChat" type="button">Renomear</button><button id="deleteChat" type="button">Excluir</button><div id="engineStatus" class="pill" role="status">Verificando…</div></div></header>
-  <div id="privacyBanner" hidden>Modo discreto: conteúdo ocultado nesta tela. Não é bloqueio de segurança.</div>
+  <header><div class="header-title"><img src="icon-192.png" width="36" height="36" alt=""><div><span class="header-kicker">ESPAÇO DE CONVERSA</span><h1 id="activeChatTitle">Mahoraga</h1></div></div><div class="header-actions"><button id="renameChat" type="button" title="Renomear conversa">✎ <span>Renomear</span></button><button id="deleteChat" type="button" title="Excluir conversa">× <span>Excluir</span></button><div id="engineStatus" class="pill" role="status">Verificando…</div></div></header>
+  <div id="privacyBanner" hidden><div class="privacy-emblem">◐</div><h2>Modo discreto</h2><p>O conteúdo das conversas está oculto. Isso não bloqueia o acesso ao computador.</p><button id="exitPrivacy" class="primary">Voltar à conversa</button></div>
   <section class="conversation" id="messages" aria-label="Conversa" aria-live="polite">
     <div class="welcome" id="welcome">
-      <div class="hero"><div class="hero-orbit"><img src="icon-512.png" alt="" width="104" height="104"></div><div class="hero-copy"><p class="eyebrow">Olá, senhor Lucas.</p><h2>Como posso ajudar?</h2><p id="modeDescription">Aguarde a verificação do motor local.</p></div></div>
-      <div class="suggestions" aria-label="Sugestões de conversa">
+      <div class="hero"><div class="hero-copy"><p class="eyebrow">MAHORAGA · NEXUS</p><h2>Olá, senhor Lucas.</h2><p class="hero-question">O que vamos fazer hoje?</p><p id="modeDescription">Aguarde a verificação do motor local.</p><button id="welcomeSetup" class="setup-link">Configurar inteligência <span aria-hidden="true">→</span></button></div><div class="hero-orbit"><img src="icon-512.png" alt="" width="155" height="155"></div></div>
+      <div class="welcome-section"><h3>Comece por aqui</h3><div class="suggestions" aria-label="Sugestões de conversa">
         <button data-prompt="Me ajude a planejar meu dia."><span class="suggestion-icon" aria-hidden="true">◫</span><span><strong>Planejar minha rotina</strong><small>Organizar tarefas do dia</small></span><span class="chevron" aria-hidden="true">↗</span></button>
         <button data-prompt="Me ajude a organizar uma cena de animação."><span class="suggestion-icon" aria-hidden="true">✧</span><span><strong>Estúdio criativo</strong><small>Estruturar ideias e roteiros</small></span><span class="chevron" aria-hidden="true">↗</span></button>
         <button data-prompt="Como funciona o Mahoraga?"><span class="suggestion-icon" aria-hidden="true">◇</span><span><strong>Conhecer o Mahoraga</strong><small>Entender o assistente</small></span><span class="chevron" aria-hidden="true">↗</span></button>
       </div>
-      <button id="welcomeSetup" class="setup-link">Configurar inteligência <span aria-hidden="true">→</span></button>
+      </div>
+      <div class="welcome-section"><h3>Seu espaço pessoal</h3><div class="quick-tools">
+        <button data-module="library"><span aria-hidden="true">▤</span> Biblioteca</button>
+        <button data-module="memory"><span aria-hidden="true">◇</span> Memória</button>
+        <button data-module="routine"><span aria-hidden="true">☷</span> Rotina</button>
+        <button data-module="creative"><span aria-hidden="true">✧</span> Estúdio</button>
+      </div></div>
     </div>
   </section>
   <section class="composer" aria-label="Escrever mensagem">
@@ -69,21 +75,21 @@
 <dialog id="toolsDialog" aria-labelledby="toolsTitle">
   <div class="module-head"><div><p class="eyebrow">MAHORAGA</p><h2 id="toolsTitle">Central de ferramentas</h2></div><button id="closeTools" aria-label="Fechar ferramentas">✕</button></div>
   <nav class="tool-grid" aria-label="Ferramentas disponíveis">
-    <button id="setup" class="nav"><span aria-hidden="true" class="nav-icon">⚙</span> NEXUS · Configurar</button>
+    <button id="setup" class="nav nexus-card"><span aria-hidden="true" class="nav-icon">⚙</span><span><strong>NEXUS</strong><small>Gerenciar modelos e conexão</small></span><span class="tool-arrow">→</span></button>
     <div class="nav-label">Espaço pessoal</div>
-    <button class="nav" data-module="history"><span aria-hidden="true" class="nav-icon">◷</span> Arquivo manual</button>
-    <button class="nav" data-module="library"><span aria-hidden="true" class="nav-icon">▤</span> Biblioteca</button>
-    <button class="nav" data-module="memory"><span aria-hidden="true" class="nav-icon">◇</span> Memória</button>
-    <button class="nav" data-module="routine"><span aria-hidden="true" class="nav-icon">☷</span> Rotina</button>
-    <button class="nav" data-module="research"><span aria-hidden="true" class="nav-icon">⌕</span> Pesquisa</button>
-    <button class="nav" data-module="creative"><span aria-hidden="true" class="nav-icon">✧</span> Estúdio criativo</button>
-    <button class="nav" data-module="work"><span aria-hidden="true" class="nav-icon">▣</span> Trabalho</button>
-    <button class="nav" data-module="study"><span aria-hidden="true" class="nav-icon">▥</span> Estudos</button>
+    <button class="nav" data-module="history"><span aria-hidden="true" class="nav-icon">◷</span><span><strong>Arquivo manual</strong><small>Cópias de conversas</small></span><span class="tool-arrow">→</span></button>
+    <button class="nav" data-module="library"><span aria-hidden="true" class="nav-icon">▤</span><span><strong>Biblioteca</strong><small>Conhecimento e referências</small></span><span class="tool-arrow">→</span></button>
+    <button class="nav" data-module="memory"><span aria-hidden="true" class="nav-icon">◇</span><span><strong>Memória</strong><small>Preferências pessoais</small></span><span class="tool-arrow">→</span></button>
+    <button class="nav" data-module="routine"><span aria-hidden="true" class="nav-icon">☷</span><span><strong>Rotina</strong><small>Tarefas e horários</small></span><span class="tool-arrow">→</span></button>
+    <button class="nav" data-module="research"><span aria-hidden="true" class="nav-icon">⌕</span><span><strong>Pesquisa</strong><small>Fontes e anotações locais</small></span><span class="tool-arrow">→</span></button>
+    <button class="nav" data-module="creative"><span aria-hidden="true" class="nav-icon">✧</span><span><strong>Estúdio criativo</strong><small>Projetos e roteiros</small></span><span class="tool-arrow">→</span></button>
+    <button class="nav" data-module="work"><span aria-hidden="true" class="nav-icon">▣</span><span><strong>Trabalho</strong><small>Organização profissional</small></span><span class="tool-arrow">→</span></button>
+    <button class="nav" data-module="study"><span aria-hidden="true" class="nav-icon">▥</span><span><strong>Estudos</strong><small>Materiais e aprendizagem</small></span><span class="tool-arrow">→</span></button>
     <div class="nav-label">Assistente e dispositivo</div>
-    <button class="nav" data-module="voice"><span aria-hidden="true" class="nav-icon">◉</span> Voz</button>
-    <button class="nav" data-module="walk"><span aria-hidden="true" class="nav-icon">⌖</span> Modo passeio</button>
-    <button class="nav" data-module="guardian"><span aria-hidden="true" class="nav-icon">⬡</span> Guardian</button>
-    <button class="nav" data-module="lab"><span aria-hidden="true" class="nav-icon">⚙</span> Evolução e laboratório</button>
+    <button class="nav" data-module="voice"><span aria-hidden="true" class="nav-icon">◉</span><span><strong>Voz</strong><small>Ditado e leitura</small></span><span class="tool-arrow">→</span></button>
+    <button class="nav" data-module="walk"><span aria-hidden="true" class="nav-icon">⌖</span><span><strong>Modo passeio</strong><small>Prévia de sensores</small></span><span class="tool-arrow">→</span></button>
+    <button class="nav" data-module="guardian"><span aria-hidden="true" class="nav-icon">⬡</span><span><strong>Guardian</strong><small>Diagnóstico e privacidade</small></span><span class="tool-arrow">→</span></button>
+    <button class="nav" data-module="lab"><span aria-hidden="true" class="nav-icon">⚙</span><span><strong>Laboratório</strong><small>Histórico da evolução</small></span><span class="tool-arrow">→</span></button>
     <button class="nav" id="privacyToggle" aria-pressed="false"><span aria-hidden="true" class="nav-icon">◐</span> Modo discreto</button>
     <button id="install" class="nav" hidden><span aria-hidden="true" class="nav-icon">↓</span> Instalar aplicativo</button>
   </nav><button id="saveChat" type="button">Arquivar cópia da conversa</button>

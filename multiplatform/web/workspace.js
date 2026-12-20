@@ -93,6 +93,7 @@
   $("closeTools").addEventListener("click",()=>tools.close());
   tools.addEventListener("click",e=>{const b=e.target.closest("button");if(b&&b.id!=="closeTools")tools.close()},true);
   $("discreteShortcut").addEventListener("click",()=>{$("privacyToggle").click();$("discreteShortcut").setAttribute("aria-pressed",String(privateMode()))});
+  $("exitPrivacy").addEventListener("click",()=>$("discreteShortcut").click());
   $("privacyToggle").addEventListener("click",()=>$("discreteShortcut").setAttribute("aria-pressed",String(privateMode())));
   restore(active());
 })();
