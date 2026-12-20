@@ -12,31 +12,24 @@
 <title>Mahoraga AI</title>
 <script src="app.js" defer></script>
 <script src="beta.js" defer></script>
+<script src="workspace.js" defer></script>
 </head>
 <body>
 <div class="shell">
 <aside aria-label="Menu principal">
   <div class="brand"><img src="icon-192.png" width="44" height="44" alt=""><div>MAHORAGA<span>Assistente pessoal</span></div></div>
-  <nav aria-label="Áreas">
+  <nav aria-label="Conversas e ferramentas" class="workspace-nav">
     <button id="newChat" class="nav active"><span aria-hidden="true" class="nav-icon">＋</span> Nova conversa</button>
-    <button id="setup" class="nav"><span aria-hidden="true" class="nav-icon">⚙</span> NEXUS · Configurar</button>
-    <div class="nav-label">Espaço pessoal</div>
-    <button class="nav" data-module="history"><span aria-hidden="true" class="nav-icon">◷</span> Conversas</button>
-    <button class="nav" data-module="library"><span aria-hidden="true" class="nav-icon">▤</span> Biblioteca</button>
-    <button class="nav" data-module="memory"><span aria-hidden="true" class="nav-icon">◇</span> Memória</button>
-    <button class="nav" data-module="routine"><span aria-hidden="true" class="nav-icon">☷</span> Rotina</button>
-    <button class="nav" data-module="research"><span aria-hidden="true" class="nav-icon">⌕</span> Pesquisa</button>
-    <button class="nav" data-module="creative"><span aria-hidden="true" class="nav-icon">✧</span> Estúdio criativo</button>
-    <button class="nav" data-module="work"><span aria-hidden="true" class="nav-icon">▣</span> Trabalho</button>
-    <button class="nav" data-module="study"><span aria-hidden="true" class="nav-icon">▥</span> Estudos</button>
-    <div class="nav-label">Assistente e dispositivo</div>
-    <button class="nav" data-module="voice"><span aria-hidden="true" class="nav-icon">◉</span> Voz</button>
-    <button class="nav" data-module="walk"><span aria-hidden="true" class="nav-icon">⌖</span> Modo passeio</button>
-    <button class="nav" data-module="guardian"><span aria-hidden="true" class="nav-icon">⬡</span> Guardian</button>
-    <button class="nav" data-module="lab"><span aria-hidden="true" class="nav-icon">⚙</span> Evolução e laboratório</button>
-    <button class="nav" id="privacyToggle" aria-pressed="false"><span aria-hidden="true" class="nav-icon">◐</span> Modo discreto</button>
-    <button id="install" class="nav" hidden><span aria-hidden="true" class="nav-icon">↓</span> Instalar aplicativo</button>
+    <button id="toolsOpen" class="nav"><span aria-hidden="true" class="nav-icon">▦</span> Ferramentas e NEXUS</button>
+    <button class="nav" id="discreteShortcut" aria-pressed="false"><span aria-hidden="true" class="nav-icon">◐</span> Modo discreto</button>
   </nav>
+  <section class="chat-sidebar" aria-label="Minhas conversas">
+    <div class="chat-list-head"><strong>Minhas conversas</strong><span id="chatCount"></span></div>
+    <input id="chatSearch" type="search" placeholder="Buscar conversa" aria-label="Buscar conversa">
+    <div id="chatList" class="chat-list"></div>
+    <button id="persistChats" class="nav persist-chats" aria-pressed="false">Salvar histórico neste PC</button>
+    <p id="chatNotice" role="status">Chats mantidos nesta sessão.</p>
+  </section>
   <div class="sidefoot">
     <div class="status-line"><span class="dot"></span><span id="deviceStatus">Verificando modo…</span></div>
     <small>Beta · armazenamento local sob sua autorização.</small>
@@ -44,7 +37,7 @@
   </div>
 </aside>
 <main>
-  <header><div class="header-title"><img src="icon-192.png" width="36" height="36" alt=""><div><h1>Mahoraga</h1><span>Assistente pessoal</span></div></div><div class="header-actions"><button id="saveChat" type="button" title="Salvar esta conversa localmente">Salvar conversa</button><div id="engineStatus" class="pill" role="status">Verificando…</div></div></header>
+  <header><div class="header-title"><img src="icon-192.png" width="36" height="36" alt=""><div><h1 id="activeChatTitle">Mahoraga</h1><span>MAHORAGA · Conversa</span></div></div><div class="header-actions"><button id="renameChat" type="button">Renomear</button><button id="deleteChat" type="button">Excluir</button><div id="engineStatus" class="pill" role="status">Verificando…</div></div></header>
   <div id="privacyBanner" hidden>Modo discreto: conteúdo ocultado nesta tela. Não é bloqueio de segurança.</div>
   <section class="conversation" id="messages" aria-label="Conversa" aria-live="polite">
     <div class="welcome" id="welcome">
@@ -72,6 +65,28 @@
   <div class="module-head"><div><p class="eyebrow">MAHORAGA BETA</p><h2 id="moduleTitle"></h2></div><button id="closeModule" aria-label="Fechar módulo">✕</button></div>
   <div id="moduleContent"></div>
   <p id="moduleStatus" role="status" class="module-status"></p>
+</dialog>
+<dialog id="toolsDialog" aria-labelledby="toolsTitle">
+  <div class="module-head"><div><p class="eyebrow">MAHORAGA</p><h2 id="toolsTitle">Central de ferramentas</h2></div><button id="closeTools" aria-label="Fechar ferramentas">✕</button></div>
+  <nav class="tool-grid" aria-label="Ferramentas disponíveis">
+    <button id="setup" class="nav"><span aria-hidden="true" class="nav-icon">⚙</span> NEXUS · Configurar</button>
+    <div class="nav-label">Espaço pessoal</div>
+    <button class="nav" data-module="history"><span aria-hidden="true" class="nav-icon">◷</span> Arquivo manual</button>
+    <button class="nav" data-module="library"><span aria-hidden="true" class="nav-icon">▤</span> Biblioteca</button>
+    <button class="nav" data-module="memory"><span aria-hidden="true" class="nav-icon">◇</span> Memória</button>
+    <button class="nav" data-module="routine"><span aria-hidden="true" class="nav-icon">☷</span> Rotina</button>
+    <button class="nav" data-module="research"><span aria-hidden="true" class="nav-icon">⌕</span> Pesquisa</button>
+    <button class="nav" data-module="creative"><span aria-hidden="true" class="nav-icon">✧</span> Estúdio criativo</button>
+    <button class="nav" data-module="work"><span aria-hidden="true" class="nav-icon">▣</span> Trabalho</button>
+    <button class="nav" data-module="study"><span aria-hidden="true" class="nav-icon">▥</span> Estudos</button>
+    <div class="nav-label">Assistente e dispositivo</div>
+    <button class="nav" data-module="voice"><span aria-hidden="true" class="nav-icon">◉</span> Voz</button>
+    <button class="nav" data-module="walk"><span aria-hidden="true" class="nav-icon">⌖</span> Modo passeio</button>
+    <button class="nav" data-module="guardian"><span aria-hidden="true" class="nav-icon">⬡</span> Guardian</button>
+    <button class="nav" data-module="lab"><span aria-hidden="true" class="nav-icon">⚙</span> Evolução e laboratório</button>
+    <button class="nav" id="privacyToggle" aria-pressed="false"><span aria-hidden="true" class="nav-icon">◐</span> Modo discreto</button>
+    <button id="install" class="nav" hidden><span aria-hidden="true" class="nav-icon">↓</span> Instalar aplicativo</button>
+  </nav><button id="saveChat" type="button">Arquivar cópia da conversa</button>
 </dialog>
 </body>
 </html>

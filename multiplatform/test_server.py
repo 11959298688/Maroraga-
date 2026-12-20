@@ -31,7 +31,7 @@ class ServerTest(unittest.TestCase):
         return self.request("POST","/api/chat",json.dumps(data),**{
             "Origin":origin or self.server.origin,"Content-Type":"application/json",**extra})
     def test_assets_and_status(self):
-        for path in ("/","/index.html","/style.css","/app.js","/beta.js","/sw.js","/icon-192.png","/icon-512.png","/manifest.webmanifest"):
+        for path in ("/","/index.html","/style.css","/app.js","/beta.js","/workspace.js","/sw.js","/icon-192.png","/icon-512.png","/manifest.webmanifest"):
             status,body,headers=self.request("GET",path)
             self.assertEqual(status,200,path)
             self.assertTrue(body)

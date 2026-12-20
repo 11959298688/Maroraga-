@@ -5,6 +5,7 @@ const messages = $("messages"), status = $("engineStatus"), hint = $("hint");
 const localOrigin = location.origin === "http://127.0.0.1:8765";
 let configured = false, pending = null, installEvent = null, generation = 0;
 let checking = localOrigin, observed = "unverified";
+let transcript = [], restoring = false;
 const rh = /\b(totvs|meu[\s_-]*rh|rh[\s_-]*lock|espelho[\s_-]*de[\s_-]*ponto|registro[\s_-]*de[\s_-]*ponto|batida[s]?[\s_-]*de[\s_-]*ponto|folha[\s_-]*de[\s_-]*ponto)\b/u;
 const normalized = value => value.normalize("NFKD").toLowerCase().replace(/[\p{Mn}\p{Cf}]/gu,"");
 function mode() {
@@ -46,6 +47,7 @@ function add(text, user, source) {
   div.append(small,body);
   messages.append(div);
   messages.scrollTop = messages.scrollHeight;
+  if(!restoring){transcript.push({text,user,source});window.mahoragaWorkspace?.changed?.();}
 }
 function rule(text) {
   const p = normalized(text);
@@ -94,7 +96,14 @@ $("chatForm").addEventListener("submit",async e=>{
   finally{clearTimeout(timeout);if(id===generation){pending=null;busy(false);}}
 });
 $("cancel").addEventListener("click",()=>{pending?.abort();});
-$("newChat").addEventListener("click",()=>{++generation;pending?.abort();pending=null;messages.querySelectorAll(".bubble").forEach(node=>node.remove());$("welcome").hidden=false;prompt.value=context.value="";approve.checked=false;mode();busy(false);});
+function restoreChat(items=[],draft="",prior=""){
+  ++generation;pending?.abort();pending=null;messages.querySelectorAll(".bubble").forEach(node=>node.remove());
+  $("welcome").hidden=items.length>0;transcript=items.map(x=>({...x}));restoring=true;
+  try{for(const x of transcript)add(x.text,x.user,x.source)}finally{restoring=false}
+  prompt.value=draft;context.value=prior;approve.checked=false;mode();busy(false);
+}
+window.mahoragaChat={snapshot:()=>({messages:transcript.map(x=>({...x})),draft:prompt.value,context:context.value}),restore:restoreChat,isPending:()=>!!pending};
+$("newChat").addEventListener("click",()=>{if(window.mahoragaWorkspace)window.mahoragaWorkspace.newChat();else restoreChat();});
 $("refreshEngine").addEventListener("click",()=>{if(!pending&&!checking)checkMode();});
 $("testEngine").addEventListener("click",()=>{
   if(!configured||pending||checking)return;
@@ -112,3 +121,4 @@ $("install").addEventListener("click",async()=>{if(!installEvent)return;await in
 window.addEventListener("appinstalled",()=>{$("install").hidden=true;installEvent=null;});
 if("serviceWorker" in navigator&&window.isSecureContext) navigator.serviceWorker.register("sw.js").catch(()=>{});
 checkMode();
+

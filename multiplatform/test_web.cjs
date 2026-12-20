@@ -17,11 +17,12 @@ async function harness(origin,configured,opts={}) {
   AbortController,AbortSignal,setTimeout,clearTimeout,
   fetch:async(url,opt)=>{requests.push({url,opt});
    if(url==="/api/status"&&opts.waitStatus)await opts.waitStatus;
+   if(url==="/api/chat"&&opts.waitChat)await opts.waitChat;
    return {ok:url==="/api/status"||!opts.failChat,json:async()=>url==="/api/status"?{protocol:"mahoraga-local-v1",configured}:opts.failChat?{error:"Motor indisponível"}:{text:"Resposta de fixture"}};}};
  const context=vm.createContext(sandbox);
  vm.runInContext(source,context);
  await new Promise(resolve=>setImmediate(resolve));
- return {get,requests,submit:()=>get("chatForm").handlers.submit({preventDefault(){}})};
+ return {get,requests,api:sandbox.window.mahoragaChat,submit:()=>get("chatForm").handlers.submit({preventDefault(){}})};
 }
 test("web público usa regras sem nenhuma chamada API",async()=>{
  const h=await harness("https://example.test",false);
@@ -83,4 +84,21 @@ test("erro do motor é indicado sem fallback",async()=>{
  assert.match(h.get("engineStatus").textContent,/Falha na última consulta/);
  assert.match(h.get("hint").textContent,/Motor indisponível/);
  assert.equal(h.get("messages").children.length,1);
+});
+
+
+test("restaurar conversa anterior repõe o histórico e revoga consentimento",async()=>{
+ const h=await harness("https://example.test",false);
+ h.get("prompt").value="Olá";await h.submit();const a=h.api.snapshot();
+ h.api.restore([],"outro rascunho","");assert.equal(h.api.snapshot().messages.length,0);
+ h.get("approve").checked=true;h.api.restore(a.messages,"rascunho A","");
+ assert.equal(h.api.snapshot().messages.length,2);assert.equal(h.get("prompt").value,"rascunho A");assert.equal(h.get("approve").checked,false);
+});
+test("resposta atrasada não entra na conversa selecionada",async()=>{
+ let finish;const waitChat=new Promise(r=>finish=r);
+ const h=await harness("http://127.0.0.1:8765",true,{waitChat});
+ h.get("prompt").value="Primeiro";h.get("approve").checked=true;const sending=h.submit();
+ h.api.restore([{text:"Segunda conversa",user:true,source:"Você"}]);
+ finish();await sending;
+ assert.equal(h.api.snapshot().messages.length,1);assert.equal(h.api.snapshot().messages[0].text,"Segunda conversa");
 });

@@ -1,6 +1,6 @@
 "use strict";
-const CACHE="mahoraga-core052-desktop-beta-2";
-const files=["./","index.html","app.js","beta.js","style.css","manifest.webmanifest","icon-192.png","icon-512.png"];
+const CACHE="mahoraga-core052-workspace-3";
+const files=["./","index.html","app.js","beta.js","workspace.js","style.css","manifest.webmanifest","icon-192.png","icon-512.png"];
 self.addEventListener("install",event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(files)).then(()=>self.skipWaiting())));
 self.addEventListener("activate",event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith("mahoraga-core")&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
 self.addEventListener("fetch",event=>{

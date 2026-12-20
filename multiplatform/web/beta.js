@@ -99,7 +99,7 @@
     rec.onresult=e=>{if(session!==rec||prompt.disabled)return;const words=Array.from(e.results).filter(x=>x.isFinal).map(x=>x[0].transcript).join(" ").trim();if(!words)return;resultReceived=true;prompt.value=(prompt.value+" "+words).trim().slice(0,4000);prompt.dispatchEvent(new Event("input"));voiceStatus("Transcrição pronta. Revise antes de enviar.");prompt.focus()};
     rec.onerror=e=>{if(session!==rec)return;failed=true;voiceStatus("Reconhecimento falhou ("+e.error+"). Abra Voz para alternativas.");};
     rec.onend=()=>{if(session!==rec)return;session=null;micState(false);if(!resultReceived&&!failed)voiceStatus("Microfone desligado.")};
-    session=rec;try{rec.start();micState(true)}catch{session=null;micState(false);voiceStatus("Não foi possível iniciar o microfone.")}
+    session=rec;try{voiceStatus("Preparando reconhecimento…");rec.start();micState(true)}catch{session=null;micState(false);voiceStatus("Não foi possível iniciar o microfone.")}
   }
   function stopReading(){if(window.speechSynthesis)window.speechSynthesis.cancel();reading=false;$("readButton").textContent="♬ Ouvir"}
   function readLast(){
@@ -127,5 +127,6 @@
   $("readButton").addEventListener("click",readLast);
   $("newChat").addEventListener("click",()=>{stopVoice(true);stopReading()});
   $("chatForm").addEventListener("submit",()=>stopVoice(true));
+  window.mahoragaBeta={stopAudio:()=>{stopVoice(true);stopReading()}};
   window.addEventListener("pagehide",()=>{stopVoice(true);stopReading()});
 })();
